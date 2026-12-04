@@ -1,5 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import AccentText from "@/components/fx/AccentText";
+import ScrambleText from "@/components/fx/ScrambleText";
 import { ease } from "@/lib/motion";
 
 export default function SpotifySection() {
@@ -7,9 +9,9 @@ export default function SpotifySection() {
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section id="music" className="py-20 md:py-24 px-6 md:px-8 bg-navy/[0.025]">
-      <div className="max-w-5xl mx-auto">
-        <div className="grid md:grid-cols-[5fr_7fr] gap-12 md:gap-16 items-start">
+    <section id="music" className="border-t border-navy/[0.08] bg-navy/[0.025] px-6 py-20 md:px-8 md:py-24">
+      <div className="mx-auto max-w-5xl">
+        <div className="grid items-start gap-12 md:grid-cols-[5fr_7fr] md:gap-16">
           <motion.div
             ref={ref}
             initial={{ opacity: 0, y: 8 }}
@@ -17,31 +19,27 @@ export default function SpotifySection() {
             transition={{ duration: 0.5, ease }}
             className="space-y-5"
           >
-            {/* Small decoration */}
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-burnt/50" />
-              <p className="label-mono text-burnt">Currently playing</p>
+              <p className="label-mono text-burnt">
+                <ScrambleText text="Currently playing" />
+              </p>
             </div>
 
-            <h2
-              className="font-serif text-navy font-medium leading-tight group"
-              style={{ fontSize: "clamp(1.6rem, 3vw, 2.4rem)" }}
-            >
+            <h2 className="group font-serif font-medium leading-[1.05] text-navy" style={{ fontSize: "clamp(1.8rem, 3.4vw, 2.6rem)" }}>
               <a href="#music" className="no-underline hover:no-underline">
-                What's in<br />the headphones.
-                <span className="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span>
+                What's in
+                <br />
+                <AccentText start={2}>the headphones.</AccentText>
               </a>
             </h2>
 
-            <p className="font-sans text-slate text-base leading-relaxed max-w-[38ch]">
-              Long builds need good music. This playlist has been running on the
-              build server since 2023. Updated when something earns a spot.
+            <p className="max-w-[38ch] font-sans text-base leading-relaxed text-slate">
+              Long builds need good music. This playlist has been running on the build server since 2023. Updated when
+              something earns a spot.
             </p>
 
-            {/* Small monospace aside */}
-            <p className="font-mono text-xs text-slate/40 mt-6">
-              # Spotify · Playlist · Public
-            </p>
+            <p className="mt-6 font-mono text-xs text-slate/40"># Spotify · Playlist · Public</p>
           </motion.div>
 
           <motion.div

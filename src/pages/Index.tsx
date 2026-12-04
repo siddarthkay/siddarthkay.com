@@ -1,4 +1,7 @@
+import { MotionConfig } from "framer-motion";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
+import ScrollThread from "@/components/ScrollThread";
+import { stages } from "@/lib/stages";
 import SiteNav from "@/components/SiteNav";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -20,18 +23,23 @@ export default function Index() {
 
       <SiteNav />
 
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <VitalsSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <BlogSection />
-        <SpotifySection />
-        <ContactSection />
-      </main>
+      <MotionConfig reducedMotion="user">
+        <main>
+          <HeroSection />
+          {/* Everything after the hero is one run: the thread ties the stages together */}
+          <ScrollThread stages={stages} syncNav>
+            <AboutSection />
+            <VitalsSection />
+            <ExperienceSection />
+            <ProjectsSection />
+            <BlogSection />
+            <SpotifySection />
+            <ContactSection />
+          </ScrollThread>
+        </main>
+      </MotionConfig>
 
-      <SiteFooter />
+      <SiteFooter playground />
     </>
   );
 }

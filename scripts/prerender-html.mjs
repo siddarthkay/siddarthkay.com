@@ -70,6 +70,9 @@ for (const route of routes) {
       }, 50);
     });
   });
+  // Snapshot from the top of the page, so the static HTML matches what the
+  // app renders on load (the home page hero is driven by scroll position).
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.waitForTimeout(500);
 
   // Extract body content, stripping Framer Motion initial animation styles

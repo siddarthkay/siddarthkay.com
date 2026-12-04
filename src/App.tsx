@@ -1,4 +1,5 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import Index from "./pages/Index.tsx";
 import BlogIndex from "./pages/BlogIndex.tsx";
 import BlogPost from "./pages/BlogPost.tsx";
@@ -10,8 +11,24 @@ import NullPointerSupport from "./pages/NullPointerSupport.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import ErrorBoundary from "./components/ErrorBoundary.tsx";
 
+/**
+ * A new page starts at its top. Back and forward are left alone so the
+ * browser can put you back where you were.
+ */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  const navigationType = useNavigationType();
+
+  useLayoutEffect(() => {
+    if (navigationType !== "POP") window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, navigationType]);
+
+  return null;
+}
+
 const App = () => (
   <BrowserRouter>
+    <ScrollToTop />
     <ErrorBoundary>
       <Routes>
         <Route path="/" element={<Index />} />

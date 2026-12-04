@@ -1,70 +1,52 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
+import AccentText from "@/components/fx/AccentText";
+import ScrambleText from "@/components/fx/ScrambleText";
+import SectionHeader from "@/components/SectionHeader";
+import PostRow, { POST_ROW_GRID } from "@/components/PostRow";
 import { blogPosts } from "@/data/blog-posts";
 import { ease } from "@/lib/motion";
 
-interface Post {
-  date: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-}
-
-const posts: Post[] = blogPosts.slice(0, 4).map((p) => ({
-  date: p.date.split(" ")[0].slice(0, 3) + " " + p.date.split(" ")[1],
-  slug: p.slug,
-  title: p.title,
-  excerpt: p.excerpt,
-}));
+const posts = blogPosts.slice(0, 4);
 
 export default function BlogSection() {
-  const headerRef = useRef<HTMLDivElement>(null);
-  const headerInView = useInView(headerRef, { once: true, margin: "-60px" });
+  const headRef = useRef<HTMLDivElement>(null);
+  const headIn = useInView(headRef, { once: true, margin: "-60px" });
 
   return (
-    <section id="writing" className="py-24 md:py-32 px-6 md:px-8">
-      <div className="max-w-5xl mx-auto">
+    <section id="writing" className="px-6 py-24 md:px-8 md:py-32">
+      <div className="mx-auto max-w-5xl">
+        <SectionHeader id="writing" index="05" label="Writing" />
 
-        {/* Section label */}
-        <motion.div
-          ref={headerRef}
-          initial={{ opacity: 0, y: 6 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.45, ease }}
-          className="flex items-baseline gap-4 mb-14"
-        >
-          <a href="#writing" className="font-mono text-burnt text-[2.5rem] font-medium leading-none tabular-nums no-underline hover:no-underline">05</a>
-          <a href="#writing" className="label-mono text-slate no-underline hover:no-underline hover:text-burnt transition-colors">Writing</a>
-        </motion.div>
-
-        {/* Heading + intro side by side */}
-        <div className="grid md:grid-cols-[1fr_2fr] gap-10 md:gap-20 mb-14 items-end">
+        <div ref={headRef} className="mb-14 grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-16">
           <motion.h2
-            initial={{ opacity: 0, x: -8 }}
-            animate={headerInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.08, ease }}
-            className="font-serif text-navy font-medium leading-tight"
-            style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)" }}
+            initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
+            animate={headIn ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+            transition={{ duration: 0.7, ease }}
+            className="font-serif font-medium leading-[1.02] text-navy"
+            style={{ fontSize: "clamp(2.2rem, 4.4vw, 3.25rem)" }}
           >
-            From the<br />notebook.
+            From the
+            <br />
+            <AccentText start={1}>notebook.</AccentText>
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={headerInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.5, delay: 0.18, ease }}
-            className="font-sans text-slate text-base leading-relaxed"
+            initial={{ opacity: 0, y: 10 }}
+            animate={headIn ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.12, ease }}
+            className="max-w-prose font-sans text-lg leading-relaxed text-slate"
           >
-            Notes on build systems, Ethereum infrastructure, and the
-            occasional debugging rabbit hole. Written when something is worth
-            writing down.
+            Notes on build systems, Ethereum infrastructure, and the occasional debugging rabbit hole. Written when
+            something is worth writing down.
           </motion.p>
         </div>
 
         {/* Table header */}
-        <div className="grid grid-cols-[5rem_1fr] md:grid-cols-[6rem_1fr] gap-4 border-t border-b border-navy/[0.1] py-2">
+        <div className={`border-b border-t border-navy/[0.1] py-2 ${POST_ROW_GRID}`}>
           <span className="label-mono text-slate/50">Date</span>
           <span className="label-mono text-slate/50">Entry</span>
+          <span className="label-mono hidden text-right text-slate/50 md:block">Length</span>
         </div>
 
         {posts.map((post, i) => (
@@ -75,51 +57,18 @@ export default function BlogSection() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4, ease }}
+          transition={{ duration: 0.5, delay: 0.3, ease }}
           className="mt-8 flex items-center gap-3"
         >
           <span className="h-px w-8 bg-burnt/40" />
           <Link
             to="/blog"
-            className="font-mono text-xs uppercase tracking-widest text-burnt link-underline hover:text-burnt/80 transition-colors"
+            className="link-underline font-mono text-xs uppercase tracking-widest text-burnt transition-colors hover:text-burnt/80"
           >
-            View all posts
+            <ScrambleText text={"View all " + blogPosts.length + " posts"} hover />
           </Link>
         </motion.div>
-
-        <div className="rule-fade mt-20 md:mt-28" />
       </div>
     </section>
-  );
-}
-
-function PostRow({ post, i }: { post: Post; i: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 6 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.45, delay: i * 0.07, ease }}
-    >
-      <Link
-        to={`/blog/${post.slug}`}
-        className="grid grid-cols-[5rem_1fr] md:grid-cols-[6rem_1fr] gap-4 py-5 border-b border-navy/[0.06] group hover:bg-navy/[0.02] transition-colors duration-150 -mx-4 px-4 rounded-sm block"
-      >
-        <span className="label-mono text-slate mt-0.5 group-hover:text-burnt transition-colors duration-150">
-          {post.date}
-        </span>
-        <div>
-          <h3 className="font-serif text-navy text-lg md:text-xl font-medium leading-snug group-hover:text-burnt transition-colors duration-200">
-            {post.title}
-          </h3>
-          <p className="font-sans text-slate text-sm leading-relaxed mt-1 max-w-prose">
-            {post.excerpt}
-          </p>
-        </div>
-      </Link>
-    </motion.div>
   );
 }

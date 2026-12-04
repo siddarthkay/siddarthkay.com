@@ -47,7 +47,7 @@ Android has no such cap. The daemon runs as long as the OS allows, with wifi-onl
 
 ## Status
 
-The codebase is at v0. The first real milestone, an iOS simulator, an Android emulator, and a desktop Syncthing node all sharing one folder, is done. TestFlight and Play Store releases are next. Full build, release, and contribution docs live in the [repo](https://github.com/siddarthkay/syncthing-app).
+SyncUp is released. On Android it is on Google Play and [F-Droid](https://f-droid.org/en/packages/com.siddarthkay.syncup/), and on iPhone it is on the [App Store](https://apps.apple.com/us/app/syncup-client/id6762605078). Full build, release, and contribution docs live in the [repo](https://github.com/siddarthkay/syncthing-app).
 
 If this is the kind of thing you want on your phone, a GitHub star is the signal I watch to decide what to keep building.
 
