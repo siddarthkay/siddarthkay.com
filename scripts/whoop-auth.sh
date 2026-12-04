@@ -110,3 +110,16 @@ echo "Setting WHOOP_REFRESH_TOKEN as GitHub secret..."
 echo -n "$REFRESH_TOKEN" | gh secret set WHOOP_REFRESH_TOKEN
 
 echo "Done! WHOOP_REFRESH_TOKEN has been updated in GitHub secrets."
+
+# Prove the new token works by pulling fresh data with it. The fetch rotates the
+# token again and saves the replacement to the secret itself, so CI stays in step.
+echo ""
+echo "Fetching fresh data to confirm the new token works..."
+cd "$(dirname "$0")/.."
+WHOOP_CLIENT_ID="$WHOOP_CLIENT_ID" \
+WHOOP_CLIENT_SECRET="$WHOOP_CLIENT_SECRET" \
+WHOOP_REFRESH_TOKEN="$REFRESH_TOKEN" \
+  node scripts/fetch-whoop.mjs
+
+echo ""
+echo "src/data/whoop-data.json is fresh. Commit it, or let the next hourly run do it."

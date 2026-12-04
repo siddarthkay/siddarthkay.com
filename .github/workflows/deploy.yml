@@ -37,8 +37,13 @@ jobs:
           WHOOP_CLIENT_ID: ${{ secrets.WHOOP_CLIENT_ID }}
           WHOOP_CLIENT_SECRET: ${{ secrets.WHOOP_CLIENT_SECRET }}
           WHOOP_REFRESH_TOKEN: ${{ secrets.WHOOP_REFRESH_TOKEN }}
-        run: make fetch-whoop || echo "Whoop fetch failed, using committed data"
+          # The script saves the rotated refresh token back to the secret itself, the
+          # instant Whoop issues it, so a runner dying mid-job can no longer lose it.
+          GH_TOKEN: ${{ secrets.PAT_TOKEN }}
+        run: |
+          make fetch-whoop || echo "::error title=Whoop sync failed::Deploying with the committed data. See this step's log. If the refresh token was rejected, run scripts/whoop-auth.sh locally."
 
+      # Fallback only: the script leaves this file behind if its own upload failed.
       - name: Update refresh token secret if rotated
         if: always()
         env:

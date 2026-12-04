@@ -199,6 +199,9 @@ function TrendChart({ metric }: { metric: Metric }) {
   );
 }
 
+/** The sync runs hourly; two days without an update means it has stopped. */
+const SYNC_STALLED = Date.now() - new Date(whoopData.updated_at).getTime() > 2 * 86400000;
+
 const TABS = ["Today", "7 days"] as const;
 
 export default function VitalsSection() {
@@ -285,7 +288,9 @@ export default function VitalsSection() {
                 );
               })}
             </div>
-            <span className="hidden pb-3 font-mono text-[0.6875rem] text-parchment/35 sm:block">Whoop · synced hourly</span>
+            <span className="hidden pb-3 font-mono text-[0.6875rem] text-parchment/35 sm:block">
+              {SYNC_STALLED ? "Whoop · sync stalled" : "Whoop · synced hourly"}
+            </span>
           </div>
 
           {tab === "Today" ? (

@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from 'fs';
+import { execFileSync } from 'child_process';
+import { readFileSync, rmSync, writeFileSync } from 'fs';
 
 const CLIENT_ID = process.env.WHOOP_CLIENT_ID;
 const CLIENT_SECRET = process.env.WHOOP_CLIENT_SECRET;
@@ -6,6 +7,45 @@ let currentRefreshToken = process.env.WHOOP_REFRESH_TOKEN;
 
 const TOKEN_URL = 'https://api.prod.whoop.com/oauth/oauth2/token';
 const API_BASE = 'https://api.prod.whoop.com/developer';
+
+const TOKEN_FILE = '.whoop-refresh-token';
+const TOKEN_SECRET = 'WHOOP_REFRESH_TOKEN';
+
+/**
+ * Can we write the repo's secrets right now? Asked BEFORE the refresh token is
+ * spent: Whoop retires the old token the moment it issues a new one, so if
+ * there is nowhere to save the new one, the only safe move is not to refresh.
+ * Uses the gh CLI (GH_TOKEN in CI, your own login locally).
+ */
+function canReachSecrets() {
+  try {
+    execFileSync('gh', ['secret', 'list'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Save a freshly rotated refresh token, right now, from inside this process.
+ * It used to be written to a file for a later workflow step to upload; when a
+ * runner died between the two, the token was gone and the sync stayed broken
+ * until someone re-authorized by hand. The file is still written first, as a
+ * copy to recover from if the upload itself fails.
+ */
+function saveRefreshToken(token) {
+  writeFileSync(TOKEN_FILE, token);
+  try {
+    execFileSync('gh', ['secret', 'set', TOKEN_SECRET], { input: token, stdio: ['pipe', 'ignore', 'inherit'] });
+    rmSync(TOKEN_FILE, { force: true });
+    console.log(`Refresh token rotated and saved to the ${TOKEN_SECRET} secret.`);
+  } catch {
+    console.error(
+      `Refresh token rotated, but saving it to the ${TOKEN_SECRET} secret failed. ` +
+        `The new token is in ${TOKEN_FILE}. Save it with: gh secret set ${TOKEN_SECRET} < ${TOKEN_FILE}`
+    );
+  }
+}
 
 async function refreshAccessToken() {
   const res = await fetch(TOKEN_URL, {
@@ -22,7 +62,13 @@ async function refreshAccessToken() {
 
   if (!res.ok) {
     const text = await res.text();
-    throw new Error(`Token refresh failed (${res.status}): ${text}`);
+    const rejected = res.status === 400 || res.status === 401;
+    throw new Error(
+      `Token refresh failed (${res.status}): ${text}` +
+        (rejected
+          ? '\nWhoop rejected the stored refresh token. It has to be re-issued by hand: run scripts/whoop-auth.sh (or make whoop-auth).'
+          : '')
+    );
   }
 
   const data = await res.json();
@@ -32,8 +78,7 @@ async function refreshAccessToken() {
   // If we crash after this point but before saving, the token is lost forever.
   if (data.refresh_token && data.refresh_token !== currentRefreshToken) {
     currentRefreshToken = data.refresh_token;
-    writeFileSync('.whoop-refresh-token', data.refresh_token);
-    console.log('Refresh token rotated - saved to .whoop-refresh-token');
+    saveRefreshToken(data.refresh_token);
   }
 
   return data.access_token;
@@ -105,6 +150,16 @@ async function whoopGetAll(path, params = {}) {
 }
 
 async function main() {
+  if (!CLIENT_ID || !CLIENT_SECRET || !currentRefreshToken) {
+    throw new Error('Missing WHOOP_CLIENT_ID, WHOOP_CLIENT_SECRET or WHOOP_REFRESH_TOKEN.');
+  }
+  if (!canReachSecrets()) {
+    throw new Error(
+      `Cannot reach this repo's secrets through gh (is GH_TOKEN set, valid, and allowed to write secrets?). ` +
+        'Not refreshing: the rotated token would have nowhere to go, and the current one would be dead.'
+    );
+  }
+
   console.log('Refreshing access token...');
   accessToken = await refreshAccessToken();
 

@@ -1,5 +1,5 @@
 .PHONY: dev build preview lint test test-watch test-e2e \
-       blog-og fetch-whoop fetch-steam fetch-data \
+       blog-og fetch-whoop fetch-steam fetch-data whoop-auth \
        typecheck clean deploy-local
 
 # ── Development ──────────────────────────────────────────
@@ -39,6 +39,11 @@ test-e2e:
 
 fetch-whoop:
 	node scripts/fetch-whoop.mjs
+
+# Re-authorize with Whoop in the browser when the refresh token has been lost.
+# Sets the WHOOP_REFRESH_TOKEN secret, then pulls fresh data to prove it works.
+whoop-auth:
+	bash scripts/whoop-auth.sh
 
 fetch-steam:
 	node scripts/fetch-steam.mjs
