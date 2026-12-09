@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T16:06:40.615Z",
+  "updated_at": "2026-12-09T17:05:44.065Z",
   "latest": {
     "recovery_score": 65,
     "hrv_rmssd_milli": 41.777542,
@@ -13,7 +13,7 @@
     "day_strain": 4.2,
     "day_avg_hr": 70,
     "day_max_hr": 130,
-    "day_kilojoules": 6434
+    "day_kilojoules": 6777
   },
   "trends": {
     "recovery": [
