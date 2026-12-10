@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T14:06:41.437Z",
+  "updated_at": "2026-12-10T15:06:03.093Z",
   "latest": {
     "recovery_score": 92,
     "hrv_rmssd_milli": 50.925507,
@@ -11,9 +11,9 @@
     "total_sleep_hours": 8.2,
     "respiratory_rate": 14.8,
     "day_strain": 4,
-    "day_avg_hr": 70,
+    "day_avg_hr": 71,
     "day_max_hr": 118,
-    "day_kilojoules": 6075
+    "day_kilojoules": 6394
   },
   "trends": {
     "recovery": [
@@ -141,15 +141,6 @@
       "avg_hr": 125,
       "max_hr": 175,
       "duration_min": 71
-    },
-    {
-      "date": "2026-12-03",
-      "sport": "walking",
-      "strain": 4.7,
-      "calories_kcal": 63,
-      "avg_hr": 113,
-      "max_hr": 162,
-      "duration_min": 15
     }
   ]
 }
