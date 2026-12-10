@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T09:07:27.664Z",
+  "updated_at": "2026-12-10T10:06:11.574Z",
   "latest": {
     "recovery_score": 92,
     "hrv_rmssd_milli": 50.925507,
@@ -10,10 +10,10 @@
     "sleep_efficiency_percentage": 93.34459,
     "total_sleep_hours": 8.2,
     "respiratory_rate": 14.8,
-    "day_strain": 2.6,
-    "day_avg_hr": 66,
+    "day_strain": 3.9,
+    "day_avg_hr": 67,
     "day_max_hr": 118,
-    "day_kilojoules": 4474
+    "day_kilojoules": 4796
   },
   "trends": {
     "recovery": [
@@ -91,7 +91,7 @@
       },
       {
         "date": "2026-12-09",
-        "strain": 2.6
+        "strain": 3.9
       }
     ],
     "sleep": [
