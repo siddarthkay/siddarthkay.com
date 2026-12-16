@@ -1,90 +1,66 @@
 {
-  "updated_at": "2026-12-10T16:06:10.608Z",
+  "updated_at": "2026-12-16T15:12:20.436Z",
   "latest": {
-    "recovery_score": 92,
-    "hrv_rmssd_milli": 50.925507,
-    "resting_heart_rate": 61,
-    "spo2_percentage": 97.94444,
-    "skin_temp_celsius": 34.444,
-    "sleep_performance_percentage": 92,
-    "sleep_efficiency_percentage": 93.34459,
-    "total_sleep_hours": 8.2,
-    "respiratory_rate": 14.8,
-    "day_strain": 4,
-    "day_avg_hr": 71,
-    "day_max_hr": 118,
-    "day_kilojoules": 6703
+    "recovery_score": 61,
+    "hrv_rmssd_milli": 46.23341,
+    "resting_heart_rate": 60,
+    "spo2_percentage": 97.117645,
+    "skin_temp_celsius": 34.390667,
+    "sleep_performance_percentage": 85,
+    "sleep_efficiency_percentage": 92.41383,
+    "total_sleep_hours": 7.4,
+    "respiratory_rate": 15.1,
+    "day_strain": 13.8,
+    "day_avg_hr": 76,
+    "day_max_hr": 161,
+    "day_kilojoules": 8164
   },
   "trends": {
     "recovery": [
       {
-        "date": "2026-12-04",
-        "score": 48,
-        "hrv": 42.3,
-        "rhr": 66
+        "date": "2026-12-15",
+        "score": 71,
+        "hrv": 48.5,
+        "rhr": 63
       },
       {
-        "date": "2026-12-05",
-        "score": 40,
-        "hrv": 38.8,
-        "rhr": 69
-      },
-      {
-        "date": "2026-12-06",
-        "score": 45,
-        "hrv": 39.4,
-        "rhr": 65
-      },
-      {
-        "date": "2026-12-07",
-        "score": 92,
-        "hrv": 54.7,
-        "rhr": 60
-      },
-      {
-        "date": "2026-12-08",
-        "score": 91,
-        "hrv": 50.8,
-        "rhr": 61
-      },
-      {
-        "date": "2026-12-09",
-        "score": 65,
-        "hrv": 41.8,
-        "rhr": 64
+        "date": "2026-12-16",
+        "score": 82,
+        "hrv": 50.7,
+        "rhr": 63
       },
       {
         "date": "2026-12-10",
         "score": 92,
         "hrv": 50.9,
         "rhr": 61
+      },
+      {
+        "date": "2026-12-11",
+        "score": 85,
+        "hrv": 48.9,
+        "rhr": 58
+      },
+      {
+        "date": "2026-12-12",
+        "score": 62,
+        "hrv": 46.2,
+        "rhr": 63
+      },
+      {
+        "date": "2026-12-13",
+        "score": 85,
+        "hrv": 53.4,
+        "rhr": 62
+      },
+      {
+        "date": "2026-12-14",
+        "score": 61,
+        "hrv": 46.2,
+        "rhr": 60
       }
     ],
     "strain": [
-      {
-        "date": "2026-12-02",
-        "strain": 11.9
-      },
-      {
-        "date": "2026-12-03",
-        "strain": 4.8
-      },
-      {
-        "date": "2026-12-04",
-        "strain": 7.5
-      },
-      {
-        "date": "2026-12-05",
-        "strain": 4.1
-      },
-      {
-        "date": "2026-12-06",
-        "strain": 4.3
-      },
-      {
-        "date": "2026-12-07",
-        "strain": 14.1
-      },
       {
         "date": "2026-12-08",
         "strain": 4.2
@@ -92,55 +68,88 @@
       {
         "date": "2026-12-09",
         "strain": 4
+      },
+      {
+        "date": "2026-12-10",
+        "strain": 4
+      },
+      {
+        "date": "2026-12-12",
+        "strain": 5
+      },
+      {
+        "date": "2026-12-12",
+        "strain": 4.2
+      },
+      {
+        "date": "2026-12-13",
+        "strain": 4.4
+      },
+      {
+        "date": "2026-12-14",
+        "strain": 4.1
+      },
+      {
+        "date": "2026-12-15",
+        "strain": 13.8
       }
     ],
     "sleep": [
       {
-        "date": "2026-12-03",
-        "performance": 60,
-        "hours": 4.9
-      },
-      {
-        "date": "2026-12-04",
-        "performance": 69,
-        "hours": 4.9
-      },
-      {
-        "date": "2026-12-05",
-        "performance": 79,
-        "hours": 7.2
-      },
-      {
-        "date": "2026-12-06",
-        "performance": 77,
-        "hours": 6
-      },
-      {
-        "date": "2026-12-07",
-        "performance": 83,
-        "hours": 8.3
-      },
-      {
-        "date": "2026-12-08",
-        "performance": 86,
-        "hours": 7.4
-      },
-      {
         "date": "2026-12-09",
         "performance": 92,
         "hours": 8.2
+      },
+      {
+        "date": "2026-12-10",
+        "performance": 87,
+        "hours": 6.6
+      },
+      {
+        "date": "2026-12-12",
+        "performance": 73,
+        "hours": 3.8
+      },
+      {
+        "date": "2026-12-12",
+        "performance": 78,
+        "hours": 6.1
+      },
+      {
+        "date": "2026-12-13",
+        "performance": 80,
+        "hours": 7.3
+      },
+      {
+        "date": "2026-12-14",
+        "performance": 82,
+        "hours": 6.8
+      },
+      {
+        "date": "2026-12-15",
+        "performance": 85,
+        "hours": 7.4
       }
     ]
   },
   "recent_workouts": [
     {
-      "date": "2026-12-08",
+      "date": "2026-12-16",
       "sport": "weightlifting",
-      "strain": 13.8,
-      "calories_kcal": 493,
-      "avg_hr": 125,
-      "max_hr": 175,
-      "duration_min": 71
+      "strain": 11.9,
+      "calories_kcal": 258,
+      "avg_hr": 116,
+      "max_hr": 161,
+      "duration_min": 50
+    },
+    {
+      "date": "2026-12-16",
+      "sport": "elliptical",
+      "strain": 7.4,
+      "calories_kcal": 163,
+      "avg_hr": 140,
+      "max_hr": 160,
+      "duration_min": 16
     }
   ]
 }
