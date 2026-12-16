@@ -87,7 +87,7 @@ export default function SiteNav() {
           scrolled ? "border-parchment/10" : "border-transparent"
         }`}
       >
-        <div className="max-w-5xl mx-auto px-6 md:px-8 flex items-center justify-between h-12">
+        <div className="site-bar max-w-5xl mx-auto px-6 md:px-8 flex items-center justify-between h-12">
           {/* Name only - minimal, no logo */}
           <Link
             to="/"

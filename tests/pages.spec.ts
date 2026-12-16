@@ -82,6 +82,16 @@ test.describe("Blog post", () => {
     expect(id).toMatch(/^[a-z0-9-]+$/);
   });
 
+  test("does not scroll sideways on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/blog/ios-27-uiscene-launch-crash");
+    await expect(page.locator(".prose-blog")).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  });
+
   test("pre-rendered HTML has article structured data", () => {
     const html = readDistHtml("/blog/react-native-nim");
     expect(html).toContain('"@type": "Article"');

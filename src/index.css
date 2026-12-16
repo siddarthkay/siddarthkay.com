@@ -235,6 +235,32 @@
 .prose-blog ul, .prose-blog ol {
   padding-left: 1.5rem;
   margin-bottom: 1.5rem;
+  max-width: 65ch;
+}
+
+.prose-blog ul {
+  list-style: disc;
+}
+
+.prose-blog ol {
+  list-style: decimal;
+}
+
+.prose-blog li::marker {
+  color: hsl(25 67% 50%);
+}
+
+.prose-blog blockquote {
+  margin: 2rem 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid hsl(25 67% 50%);
+}
+
+.prose-blog blockquote p {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  color: hsl(222 45% 19%);
+  margin-bottom: 0;
 }
 
 .prose-blog li {
@@ -272,6 +298,7 @@
   background: hsl(222 45% 19% / 0.05);
   padding: 0.1em 0.35em;
   border-radius: 2px;
+  overflow-wrap: anywhere;
 }
 
 .prose-blog img {
@@ -291,6 +318,133 @@
 
 .prose-blog a:hover {
   color: hsl(25 67% 40%);
+}
+
+/* Everything inside is sized in em, so the one fluid font-size below scales the whole
+   post with the screen while a line stays at about 80 characters. */
+:root {
+  --post-text: clamp(1.125rem, 0.9375rem + 0.3vw, 1.5rem);
+  --post-width: calc(58 * var(--post-text));
+}
+
+.post-shell {
+  font-size: var(--post-text);
+  max-width: 40em;
+  margin-inline: auto;
+}
+
+.post-rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .post-shell {
+    display: grid;
+    grid-template-columns: 11em minmax(0, 1fr);
+    column-gap: 3.25em;
+    max-width: var(--post-width);
+  }
+
+  /* Keeps the nav and footer edges lined up with the post below them. */
+  :root:has(.post-shell) header .site-bar {
+    max-width: calc(var(--post-width) + 4rem);
+  }
+
+  :root:has(.post-shell) footer .site-bar {
+    max-width: var(--post-width);
+  }
+
+  .post-rail {
+    display: block;
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+    max-height: calc(100svh - 8rem);
+    overflow-y: auto;
+  }
+}
+
+.post-shell .prose-blog :is(p, li) {
+  font-size: 1em;
+  text-wrap: pretty;
+}
+
+.post-shell .prose-blog blockquote {
+  max-width: 32em;
+}
+
+.post-shell .prose-blog h2 {
+  font-size: 1.5em;
+  text-wrap: balance;
+}
+
+.post-shell .prose-blog h3 {
+  font-size: 1.2em;
+}
+
+.post-shell .prose-blog code {
+  font-size: 0.8em;
+}
+
+.post-shell .prose-blog pre {
+  font-size: 0.76em !important;
+}
+
+.post-shell .prose-blog pre code {
+  font-size: 1em;
+}
+
+.post-shell .prose-blog table {
+  font-size: 0.76em;
+}
+
+.post-shell .prose-blog p:has(> img.wide) {
+  max-width: none;
+}
+
+/* Images written on one line in markdown sit side by side, and stack on a phone. */
+.post-shell .prose-blog p:has(> img + img) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 1.25em;
+  max-width: none;
+  margin-block: 2rem;
+}
+
+.post-shell .prose-blog p:has(> img + img) img {
+  margin: 0;
+  border-radius: 12px;
+}
+
+.post-shell :is(.post-meta, .post-toc) .label-mono {
+  font-size: max(0.6875rem, 0.6em);
+}
+
+.post-toc ul {
+  margin: 0.9em 0 1.5em;
+  border-left: 1px solid hsl(222 45% 19% / 0.12);
+}
+
+.post-toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 0.4em 0 0.4em 1em;
+  border-left: 2px solid transparent;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.8em;
+  line-height: 1.35;
+  color: hsl(222 10% 45%);
+  transition: color 0.2s;
+}
+
+.post-toc a:hover {
+  color: hsl(25 67% 50%);
+}
+
+.post-toc a[aria-current] {
+  border-left-color: hsl(25 67% 50%);
+  color: hsl(222 45% 19%);
+  font-weight: 600;
 }
 
 /* Animate pulsing dot */

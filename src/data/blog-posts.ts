@@ -9,6 +9,10 @@ import migratingAndroidCi from "./posts/migrating-android-ci-qt-69.md?raw";
 import ethereumValidators from "./posts/ethereum-validators-year-in-review.md?raw";
 import leftThirdPartyDocker from "./posts/left-third-party-docker-behind.md?raw";
 import buildingThisSiteLean from "./posts/building-this-site-lean.md?raw";
+import ios27Uiscene from "./posts/ios-27-uiscene-launch-crash.md?raw";
+import reactNativeIosOnLinux from "./posts/react-native-ios-on-linux.md?raw";
+import slopcop from "./posts/slopcop.md?raw";
+import nullPointer from "./posts/null-pointer.md?raw";
 
 export interface BlogPost {
   slug: string;
@@ -21,6 +25,46 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "null-pointer",
+    date: "December 2026",
+    title: "null-pointer: a mobile app for a social network that looks like a git log",
+    excerpt:
+      "devnull launched as a website, so I built an iOS and Android app for it. It has a widget, works offline and has no passwords.",
+    readTime: "4 min read",
+    tags: ["React Native", "Expo", "iOS", "Android", "F-Droid", "Open Source"],
+    content: nullPointer,
+  },
+  {
+    slug: "slopcop",
+    date: "December 2026",
+    title: "SlopCop: a pull request check for code nobody read",
+    excerpt:
+      "A small Go CLI and GitHub Action that fails when a change ships placeholders, empty catches and comments that repeat the code. 96 rules, no model calls.",
+    readTime: "5 min read",
+    tags: ["Go", "GitHub Actions", "Code Review", "AI", "Open Source"],
+    content: slopcop,
+  },
+  {
+    slug: "react-native-ios-on-linux",
+    date: "October 2026",
+    title: "Building a React Native iOS app on a Linux GitHub runner",
+    excerpt:
+      "A signed IPA from ubuntu-24.04, with no macOS runner, no xcodebuild and no CocoaPods. It runs on my iPhone.",
+    readTime: "6 min read",
+    tags: ["React Native", "iOS", "Linux", "Swift", "CI/CD"],
+    content: reactNativeIosOnLinux,
+  },
+  {
+    slug: "ios-27-uiscene-launch-crash",
+    date: "September 2026",
+    title: "My CI upgraded Xcode and iOS 27 stopped launching my app",
+    excerpt:
+      "Apps built with the iOS 27 SDK crash at launch unless they adopt UIScene. The fix for React Native and Expo, and how the upgrade got past me.",
+    readTime: "6 min read",
+    tags: ["iOS", "React Native", "Expo", "Debugging", "CI/CD"],
+    content: ios27Uiscene,
+  },
   {
     slug: "building-this-site-lean",
     date: "March 2026",

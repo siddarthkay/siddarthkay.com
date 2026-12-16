@@ -9,6 +9,7 @@ import nim from "react-syntax-highlighter/dist/esm/languages/prism/nim";
 import cpp from "react-syntax-highlighter/dist/esm/languages/prism/cpp";
 import objectivec from "react-syntax-highlighter/dist/esm/languages/prism/objectivec";
 import ruby from "react-syntax-highlighter/dist/esm/languages/prism/ruby";
+import swift from "react-syntax-highlighter/dist/esm/languages/prism/swift";
 
 SyntaxHighlighter.registerLanguage("yaml", yaml);
 SyntaxHighlighter.registerLanguage("ts", typescript);
@@ -21,6 +22,7 @@ SyntaxHighlighter.registerLanguage("nim", nim);
 SyntaxHighlighter.registerLanguage("cpp", cpp);
 SyntaxHighlighter.registerLanguage("objc", objectivec);
 SyntaxHighlighter.registerLanguage("ruby", ruby);
+SyntaxHighlighter.registerLanguage("swift", swift);
 
 export default function CodeBlock({ language, children }: { language: string; children: string }) {
   return (

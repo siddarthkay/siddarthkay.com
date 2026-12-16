@@ -33,7 +33,7 @@ export default function SiteFooter({ playground = false }: { playground?: boolea
           <FooterPlayground />
         </div>
       )}
-      <div className="max-w-5xl mx-auto py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="site-bar max-w-5xl mx-auto py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="relative flex h-2 w-2">
             <span className="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-burnt opacity-75" />
