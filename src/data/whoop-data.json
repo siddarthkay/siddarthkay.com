@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T20:04:34.020Z",
+  "updated_at": "2026-12-17T21:04:19.237Z",
   "latest": {
     "recovery_score": 61,
     "hrv_rmssd_milli": 46.23341,
@@ -61,10 +61,6 @@
       }
     ],
     "strain": [
-      {
-        "date": "2026-12-09",
-        "strain": 4
-      },
       {
         "date": "2026-12-10",
         "strain": 4
