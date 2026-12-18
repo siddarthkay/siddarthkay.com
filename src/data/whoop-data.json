@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T03:06:06.614Z",
+  "updated_at": "2026-12-18T04:05:48.266Z",
   "latest": {
     "recovery_score": 61,
     "hrv_rmssd_milli": 46.23341,
@@ -34,12 +34,6 @@
         "score": 42,
         "hrv": 39.6,
         "rhr": 67
-      },
-      {
-        "date": "2026-12-11",
-        "score": 85,
-        "hrv": 48.9,
-        "rhr": 58
       },
       {
         "date": "2026-12-12",
@@ -91,11 +85,6 @@
       }
     ],
     "sleep": [
-      {
-        "date": "2026-12-10",
-        "performance": 87,
-        "hours": 6.6
-      },
       {
         "date": "2026-12-12",
         "performance": 73,
