@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "fs";
 import { resolve } from "path";
 
@@ -40,6 +40,117 @@ test.describe("Homepage", () => {
     await page.goto("/");
     await page.click('a[href="/uses"]');
     await expect(page).toHaveURL("/uses");
+  });
+});
+
+test.describe("Now playing", () => {
+  const track = {
+    title: "Windowlicker",
+    artists: ["Aphex Twin", "Guest"],
+    album: "Windowlicker EP",
+    albumArtUrl: "https://i.scdn.co/image/test-cover",
+    url: "https://open.spotify.com/track/test-track",
+  };
+  const pixel = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+    "base64",
+  );
+
+  /** Open the home page with the API answering `answer`, or failing when it is null. */
+  async function openMusicSection(page: Page, answer: unknown) {
+    await page.route("https://api.siddarthkay.com/**", (route) =>
+      answer === null
+        ? route.abort()
+        : route.fulfill({ json: answer, headers: { "access-control-allow-origin": "*" } }),
+    );
+    await page.route("https://i.scdn.co/**", (route) => route.fulfill({ contentType: "image/png", body: pixel }));
+    await page.goto("/");
+    await page.locator("#music").scrollIntoViewIfNeeded();
+  }
+
+  test("shows the track that is playing, linked to Spotify", async ({ page }) => {
+    await openMusicSection(page, { isPlaying: true, track });
+
+    const card = page.getByTestId("now-playing");
+    await expect(card).toContainText("Now playing");
+    await expect(card).toContainText("Windowlicker");
+    await expect(card).toContainText("Aphex Twin, Guest");
+
+    const link = card.getByRole("link", { name: /Listen on Spotify/ });
+    await expect(link).toHaveAttribute("href", track.url);
+    await expect(card.getByRole("img", { name: "Cover of Windowlicker EP" })).toBeVisible();
+  });
+
+  test("shows the last track when nothing is playing", async ({ page }) => {
+    await openMusicSection(page, { isPlaying: false, track });
+
+    const card = page.getByTestId("now-playing");
+    await expect(card).toContainText("Last played");
+    await expect(card).not.toContainText("Now playing");
+  });
+
+  test("says so when there is no track to show", async ({ page }) => {
+    await openMusicSection(page, { isPlaying: false, track: null });
+
+    const card = page.getByTestId("now-playing");
+    await expect(card).toHaveAttribute("data-state", "unavailable");
+    await expect(card).toContainText("Off air");
+  });
+
+  test("says so when the API is down", async ({ page }) => {
+    await openMusicSection(page, null);
+
+    const card = page.getByTestId("now-playing");
+    await expect(card).toHaveAttribute("data-state", "unavailable");
+    await expect(card).toContainText("Off air");
+    await expect(card.getByRole("link")).toHaveCount(0);
+  });
+
+  test("keeps the same size in every state", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    const wordy = {
+      ...track,
+      title: "The Sound of Someone Slowly Realising the Build Has Been Red for Three Days",
+      artists: ["An Extremely Long Artist Name Orchestra", "Featuring Guest"],
+    };
+
+    const sizes: string[] = [];
+    for (const answer of [{ isPlaying: true, track }, { isPlaying: false, track: wordy }, null]) {
+      await page.unrouteAll();
+      await openMusicSection(page, answer);
+      const card = page.getByTestId("now-playing");
+      await expect(card).not.toHaveAttribute("data-state", "loading");
+      const box = await card.boundingBox();
+      sizes.push(`${Math.round(box!.width)}x${Math.round(box!.height)}`);
+    }
+    expect(new Set(sizes).size, `sizes were ${sizes.join(", ")}`).toBe(1);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  });
+
+  test("has no embedded playlist", async ({ page }) => {
+    await openMusicSection(page, { isPlaying: true, track });
+
+    await expect(page.getByTestId("now-playing")).toHaveAttribute("data-state", "ready");
+    await expect(page.locator("#music iframe")).toHaveCount(0);
+  });
+
+  test("does not turn an unsafe link from the API into a link", async ({ page }) => {
+    await openMusicSection(page, { isPlaying: true, track: { ...track, url: "javascript:alert(1)" } });
+
+    const card = page.getByTestId("now-playing");
+    await expect(card).toContainText("Windowlicker");
+    await expect(card.getByRole("link")).toHaveCount(0);
+  });
+
+  test("pre-rendered HTML carries the loading card, not a track or an outage", () => {
+    const html = readDistHtml("/");
+    expect(html).toContain('data-testid="now-playing" data-state="loading"');
+    expect(html).not.toContain('data-state="ready"');
+    expect(html).not.toContain('data-state="unavailable"');
   });
 });
 

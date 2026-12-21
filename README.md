@@ -8,6 +8,8 @@ Personal site. Built with Vite, React, TypeScript, and Tailwind. Deployed on Git
 
 Health vitals (Whoop) and gaming activity (Steam) update automatically every 6 hours via GitHub Actions.
 
+The track playing on Spotify is the one thing read at request time, from `api.siddarthkay.com/now-playing`. That service runs on a small Kubernetes cluster, see [infra-siddarthkay](https://github.com/siddarthkay/infra-siddarthkay). When nothing is playing it shows the last track played, and when the service cannot be reached the card says so.
+
 ## Development
 
 ```bash

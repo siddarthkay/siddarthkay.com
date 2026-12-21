@@ -1159,3 +1159,39 @@
     animation: incident-blink 1.2s ease-in-out infinite;
   }
 }
+
+/* ---------- Now playing equalizer ---------- */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.eq-bar {
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: bottom;
+  transform: scaleY(var(--eq-rest));
+}
+
+.eq-bar:nth-child(1) { --eq-rest: 0.5; --eq-peak: 1; }
+.eq-bar:nth-child(2) { --eq-rest: 1; --eq-peak: 0.4; }
+.eq-bar:nth-child(3) { --eq-rest: 0.7; --eq-peak: 0.3; }
+
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(var(--eq-rest)); }
+  50% { transform: scaleY(var(--eq-peak)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Five cycles and then still, on purpose: it ends inside five seconds, the
+     point past which moving content would need its own pause control. */
+  .eq-bar {
+    animation: eq-bounce 0.9s ease-in-out 5;
+  }
+
+  .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+}

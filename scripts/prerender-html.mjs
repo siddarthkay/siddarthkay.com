@@ -43,6 +43,13 @@ const server = await preview({
 const browser = await chromium.launch();
 const page = await browser.newPage();
 
+// Live data must not be frozen into the static HTML, or crawlers and the first
+// paint would show whatever was playing when the site was last built. With
+// this flag the now-playing card stays in its loading state.
+await page.addInitScript(() => {
+  window.__PRERENDER__ = true;
+});
+
 for (const route of routes) {
   const file =
     route === "/" ? "dist/index.html" : `dist${route}/index.html`;

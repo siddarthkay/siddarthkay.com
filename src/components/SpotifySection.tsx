@@ -2,14 +2,26 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import AccentText from "@/components/fx/AccentText";
 import ScrambleText from "@/components/fx/ScrambleText";
+import NowPlayingCard from "@/components/NowPlayingCard";
 import { ease } from "@/lib/motion";
+import { useNowPlaying } from "@/lib/useNowPlaying";
 
 export default function SpotifySection() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
+  // Start well before the section scrolls in, so the track is usually there
+  // by the time the card is on screen.
+  const sectionRef = useRef<HTMLElement>(null);
+  const nearView = useInView(sectionRef, { margin: "600px 0px" });
+  const nowPlaying = useNowPlaying(nearView);
+
   return (
-    <section id="music" className="border-t border-navy/[0.08] bg-navy/[0.025] px-6 py-20 md:px-8 md:py-24">
+    <section
+      ref={sectionRef}
+      id="music"
+      className="border-t border-navy/[0.08] bg-navy/[0.025] px-6 py-20 md:px-8 md:py-24"
+    >
       <div className="mx-auto max-w-5xl">
         <div className="grid items-start gap-12 md:grid-cols-[5fr_7fr] md:gap-16">
           <motion.div
@@ -35,30 +47,22 @@ export default function SpotifySection() {
             </h2>
 
             <p className="max-w-[38ch] font-sans text-base leading-relaxed text-slate">
-              Long builds need good music. This playlist has been running on the build server since 2023. Updated when
-              something earns a spot.
+              Long builds need good music. This is what is in my headphones right now, straight from Spotify. When
+              they are off, it shows the last thing I played.
             </p>
 
-            <p className="mt-6 font-mono text-xs text-slate/40"># Spotify · Playlist · Public</p>
+            <p className="mt-6 font-mono text-xs text-slate/40"># Spotify · Live · api.siddarthkay.com</p>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.15, ease }}
+            // Grid items refuse to shrink below their content by default,
+            // which would let a long track title push the card off screen.
+            className="min-w-0"
           >
-            <iframe
-              data-testid="embed-iframe"
-              style={{ borderRadius: "3px" }}
-              src="https://open.spotify.com/embed/playlist/5PIm1tQyesjWs0CTBZ334A?utm_source=generator&theme=0"
-              width="100%"
-              height="352"
-              frameBorder="0"
-              allowFullScreen
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-              title="Siddarth Kumar's playlist"
-            />
+            <NowPlayingCard state={nowPlaying} />
           </motion.div>
         </div>
       </div>
