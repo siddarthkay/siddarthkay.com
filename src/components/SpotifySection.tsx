@@ -51,7 +51,7 @@ export default function SpotifySection() {
               they are off, it shows the last thing I played.
             </p>
 
-            <p className="mt-6 font-mono text-xs text-slate/40"># Spotify · Live · api.siddarthkay.com</p>
+            <p className="mt-6 font-mono text-xs text-slate/40"># Spotify · Live</p>
           </motion.div>
 
           <motion.div
