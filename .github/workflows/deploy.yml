@@ -82,6 +82,19 @@ jobs:
         with:
           path: dist
 
+      # The cluster serves the site from this branch. It is one commit that
+      # each build replaces, so the branch never grows.
+      - name: Publish dist branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          git init --quiet --initial-branch=dist
+          git add --all
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+            commit --quiet --message "Build of ${GITHUB_SHA}"
+          git push --force --quiet "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" dist
+
       - id: deployment
         uses: actions/deploy-pages@v4
         continue-on-error: true
