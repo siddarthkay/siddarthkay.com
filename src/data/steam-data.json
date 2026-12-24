@@ -1,6 +1,12 @@
 {
-  "updated_at": "2026-12-24T17:04:22.078Z",
+  "updated_at": "2026-12-24T18:06:00.704Z",
   "games": [
+    {
+      "appid": 5283790,
+      "name": "007 First Light Free Starter Pack",
+      "hours": "1h total",
+      "playtime_2weeks_hours": 1
+    },
     {
       "appid": 2322010,
       "name": "God of War Ragnarök",
