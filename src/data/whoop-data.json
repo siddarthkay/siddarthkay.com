@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T03:05:50.198Z",
+  "updated_at": "2026-12-24T04:05:58.720Z",
   "latest": {
     "recovery_score": 41,
     "hrv_rmssd_milli": 45.508354,
@@ -150,15 +150,6 @@
       "avg_hr": 135,
       "max_hr": 161,
       "duration_min": 22
-    },
-    {
-      "date": "2026-12-17",
-      "sport": "walking",
-      "strain": 1.6,
-      "calories_kcal": 19,
-      "avg_hr": 92,
-      "max_hr": 114,
-      "duration_min": 15
     }
   ]
 }
