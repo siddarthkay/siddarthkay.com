@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>A kernel syscall was killing our Android app on x86_64 | Siddarth Kumar</title>
+    <meta name="description" content="The app worked on ARM, worked on x86, and crashed instantly on x86_64 emulators. Three months to find two Go libraries making raw epoll_wait calls that Android's seccomp filter blocked." />
+    <meta name="author" content="Siddarth Kumar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d1426" />
+    <link rel="canonical" href="https://siddarthkay.com/blog/android-seccomp-epoll-crash/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://siddarthkay.com/blog/android-seccomp-epoll-crash/" />
+    <meta property="og:title" content="A kernel syscall was killing our Android app on x86_64 | Siddarth Kumar" />
+    <meta property="og:description" content="The app worked on ARM, worked on x86, and crashed instantly on x86_64 emulators. Three months to find two Go libraries making raw epoll_wait calls that Android's seccomp filter blocked." />
+    <meta property="og:image" content="https://siddarthkay.com/og/android-seccomp-epoll-crash.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A kernel syscall was killing our Android app on x86_64 | Siddarth Kumar" />
+    <meta name="twitter:description" content="The app worked on ARM, worked on x86, and crashed instantly on x86_64 emulators. Three months to find two Go libraries making raw epoll_wait calls that Android's seccomp filter blocked." />
+    <meta name="twitter:image" content="https://siddarthkay.com/og/android-seccomp-epoll-crash.png" />
+    <meta name="twitter:site" content="@siddarthkay" />
+
+    <!-- Analytics preconnect -->
+    <link rel="preconnect" href="https://siddarthkay.goatcounter.com" crossorigin />
+
+    <!-- Fonts: preload to avoid render blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" media="print" onload="this.media='all'" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Siddarth Kumar" href="https://siddarthkay.com/feed.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "A kernel syscall was killing our Android app on x86_64",
+      "description": "The app worked on ARM, worked on x86, and crashed instantly on x86_64 emulators. Three months to find two Go libraries making raw epoll_wait calls that Android's seccomp filter blocked.",
+      "datePublished": "2023-12-01",
+      "url": "https://siddarthkay.com/blog/android-seccomp-epoll-crash/",
+      "author": {
+        "@type": "Person",
+        "name": "Siddarth Kumar",
+        "url": "https://siddarthkay.com"
+      }
+    }
+    </script>
+
+    <!-- Analytics -->
+    <script data-goatcounter="https://siddarthkay.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="/assets/index-CGHGJAw7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CYptQKlk.css">
+  </head>
+
+  <body>
+    
+    
+    <div id="root"><div class="paper-grain" aria-hidden="true"></div><div class="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-burnt"></div><header class="fixed top-[3px] left-0 right-0 z-50 border-b bg-midnight transition-colors duration-300 border-transparent"><div class="site-bar max-w-5xl mx-auto px-6 md:px-8 flex items-center justify-between h-12"><a class="font-serif text-parchment text-[0.9375rem] font-medium tracking-tight hover:text-burnt transition-colors duration-200" href="/">Siddarth Kumar</a><nav class="hidden md:flex items-center gap-8"><a href="#about" data-active="false" class="nav-link link-underline">About</a><a href="#experience" data-active="false" class="nav-link link-underline">Experience</a><a href="#projects" data-active="false" class="nav-link link-underline">Projects</a><a data-active="false" class="nav-link link-underline" href="/blog">Writing</a><a data-active="false" class="nav-link link-underline" href="/uses">Uses</a><a href="#contact" data-active="false" class="nav-link link-underline">Contact</a><button type="button" aria-label="Search posts" title="Search (⌘K)" class="flex items-center gap-2 font-mono text-[0.7rem] text-parchment/60 hover:text-parchment border border-parchment/15 hover:border-parchment/40 px-2 py-1 rounded-sm transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3 w-3"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><kbd class="text-[0.6rem] opacity-70">⌘K</kbd></button></nav><div class="md:hidden flex items-center gap-3"><button type="button" aria-label="Search posts" class="p-1.5 text-parchment/80 hover:text-burnt transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-4 w-4"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button><button aria-label="Toggle menu" class="flex flex-col gap-[5px] p-1"><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span></button></div></div></header><main class="min-h-screen pt-24 pb-32 px-6 md:px-8"><div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-parchment/95 backdrop-blur-sm border-t border-navy/[0.07] px-6 py-3"><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button><span class="font-mono text-slate/40 tracking-wider text-[0.7rem]">3</span></div></div><div class="post-shell"><aside class="post-rail"><nav aria-label="On this page" class="post-toc"><p class="label-mono text-slate">On this page</p><ul><li><a href="#the-symptom">The symptom</a></li><li><a href="#ruling-things-out">Ruling things out</a></li><li><a href="#following-the-crash">Following the crash</a></li><li><a href="#into-status-go">Into status-go</a></li><li><a href="#the-breakthrough">The breakthrough</a></li><li><a href="#the-dead-end">The dead end</a></li><li><a href="#the-fix">The fix</a></li><li><a href="#the-takeaway">The takeaway</a></li></ul></nav><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button><span class="font-mono text-slate/40 tracking-wider text-[0.7rem]">3</span></div></aside><article class="min-w-0"><div class="mb-14" style="opacity: 1; transform: none;"><a class="font-mono text-xs uppercase tracking-widest text-slate hover:text-burnt transition-colors" href="/blog">← All posts</a></div><div style="opacity: 1; transform: none;"><div class="post-meta flex items-center gap-4 mb-6"><span class="label-mono text-burnt">December 2023</span><span class="label-mono text-slate/40">·</span><span class="label-mono text-slate">11 min read</span><span class="label-mono text-slate/40">·</span><span class="font-mono text-[0.6rem] tracking-wider text-slate/30">8 views</span></div><h1 class="font-serif text-navy text-3xl md:text-4xl lg:text-[2.6em] font-medium leading-tight lg:leading-[1.12] mb-6 text-balance">A kernel syscall was killing our Android app on x86_64</h1><p class="font-serif italic text-slate text-[1.15em] leading-relaxed mb-8 max-w-[32em]">The app worked on ARM, worked on x86, and crashed instantly on x86_64 emulators. Three months to find two Go libraries making raw epoll_wait calls that Android's seccomp filter blocked.</p><div class="post-meta flex flex-wrap gap-3 mb-10"><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Android</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Go</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Debugging</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Seccomp</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">React Native</span></div><div class="rule-fade mb-12"></div></div><div class="prose-blog" style="opacity: 1;"><p>Our end-to-end tests stopped working. The test APK wouldn't install on the emulators SauceLabs provides, because those emulators run x86_64 and we were only building for ARM and x86. Simple enough to fix: add <code>x86_64</code> to the ABI list. Except that when we did, the app crashed two seconds after launch.</p>
+<p>Not a JavaScript crash. Not a React Native red screen. A kernel-level <code>SIGSYS</code> signal that killed the process instantly. No stack trace, no error dialog, just gone.</p>
+<p>This rabbit hole took three months.</p>
+<h2 id="the-symptom" class="group"><a href="#the-symptom" class="no-underline hover:no-underline">The symptom<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p><a href="https://github.com/status-im/status-legacy/issues/17265">Issue #17265</a> started as a QA report: e2e APK can't be installed on Android 12+ emulators. The fix seemed obvious: build for x86_64. A colleague created <a href="https://github.com/status-im/status-legacy/pull/17335">PR #17335</a> to add the architecture. The APK installed. Then it crashed immediately after the user created a profile and set a password.</p>
+<p>Logcat showed:</p>
+<pre><code>Fatal signal 31 (SIGSYS), code 1 (SYS_SECCOMP), syscall 232
+in tid 6327 (create_react_co)
+</code></pre>
+<p><code>SIGSYS</code> with <code>SYS_SECCOMP</code>. The kernel's seccomp filter had blocked a system call and killed the process. Syscall 232 on x86_64 is <code>epoll_wait</code>.</p>
+<p>The app was being killed by the Android kernel for calling <code>epoll_wait</code>. On ARM devices and x86 emulators, this same code worked perfectly. Only x86_64 emulators running Android 11+ triggered the crash.</p>
+<h2 id="ruling-things-out" class="group"><a href="#ruling-things-out" class="no-underline hover:no-underline">Ruling things out<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>I reproduced it locally with <code>ANDROID_ABI_INCLUDE=x86_64 make run-android</code> and started eliminating suspects.</p>
+<p>First I tried relaxing SELinux with <code>adb shell setenforce 0</code>. No effect. Seccomp filtering is separate from SELinux and can't be disabled on non-rooted emulators.</p>
+<p>I checked if the Flipper debugging library was the cause, since they'd had a <a href="https://github.com/facebook/flipper">similar SIGSYS crash on x86_64</a>. It wasn't. Our crash happened with Flipper completely removed.</p>
+<p>I suspected <code>react-native-reanimated</code>, <code>okhttp</code>, anything that might use native code differently on x86_64. None of them were the problem.</p>
+<h2 id="following-the-crash" class="group"><a href="#following-the-crash" class="no-underline hover:no-underline">Following the crash<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>The crash always happened 1-2 seconds after the "Generating Keys" screen appeared. I traced the call flow from the moment the user presses "confirm password":</p>
+<ol>
+<li>React Native dispatches a re-frame event</li>
+<li>ClojureScript calls into a native module</li>
+<li><code>StatusModule.java</code> calls <code>createAccountAndLogin</code></li>
+<li>This calls into <code>status-go</code>, our Go backend compiled for Android via gomobile</li>
+</ol>
+<p>I started commenting out code. When I removed the call to <code>createAccountAndLogin</code>, the crash disappeared. The problem was in the Go backend.</p>
+<h2 id="into-status-go" class="group"><a href="#into-status-go" class="no-underline hover:no-underline">Into status-go<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>I narrowed it down to <code>g.store(childAccount, password)</code> in <code>account/generator/generator.go</code>. Added logging around every function call. Everything looked correct. The arguments were valid, the account object was properly initialized, the password was a normal string.</p>
+<p>The crash was deeper than the application code. Something in the Go runtime or one of our Go dependencies was making a system call that Android's seccomp filter didn't allow on x86_64.</p>
+<h2 id="the-breakthrough" class="group"><a href="#the-breakthrough" class="no-underline hover:no-underline">The breakthrough<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p><img src="/blog/seccomp-epoll-crash-chain.svg" alt="Call chain from React Native user action down to the Android seccomp filter blocking syscall 232 and killing the process with SIGSYS"></p>
+<p>A colleague, bitgamma, pointed me to the key insight: syscall 232 on x86_64 Linux is <code>epoll_wait</code>. The Go standard library uses <code>epoll</code> for I/O multiplexing on Linux. But Android's seccomp policy, which got stricter starting with Android 11, blocks certain legacy syscalls on x86_64. <code>epoll_wait</code> is one of them. The "correct" syscall is <code>epoll_pwait</code> (syscall 281), which is what modern versions of the Go runtime use. But not all Go libraries go through the standard library's syscall wrappers. Some make raw syscalls directly.</p>
+<p>I searched our dependency tree for direct uses of <code>epoll_wait</code> and found two:</p>
+<ol>
+<li><strong><a href="https://github.com/rjeczalik/notify"><code>github.com/rjeczalik/notify</code></a></strong> -- a filesystem notification library that used inotify with a raw <code>epoll_wait</code> event loop</li>
+<li><strong><a href="https://github.com/status-im/tcp-shaker"><code>github.com/status-im/tcp-shaker</code></a></strong> -- a TCP health check library that used <code>epoll_wait</code> to poll socket events</li>
+</ol>
+<p>Both libraries called <code>epoll_wait</code> directly through <code>syscall.Syscall6</code> instead of using the Go standard library's netpoller, which had long since been updated to use <code>epoll_pwait</code>.</p>
+<h2 id="the-dead-end" class="group"><a href="#the-dead-end" class="no-underline hover:no-underline">The dead end<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>Before finding the real fix, I tried upgrading the Android NDK to r26. Google had <a href="https://github.com/android/ndk/issues/1298">fixed a similar seccomp issue</a> in newer NDK versions. But <code>status-go</code> depends on <code>go-sqlcipher</code>, which uses CGo to compile OpenSSL. The AES assembly routines wouldn't compile with NDK r26's updated clang. NDK r25 compiled but didn't fix the crash.</p>
+<p>The NDK wasn't the problem. The problem was raw syscalls in Go libraries that bypassed the standard library.</p>
+<h2 id="the-fix" class="group"><a href="#the-fix" class="no-underline hover:no-underline">The fix<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>I forked both libraries and created platform-specific implementations for <code>android &amp;&amp; amd64</code>:</p>
+<p>For <strong>tcp-shaker</strong> (<a href="https://github.com/status-im/status-go/pull/4233">status-go PR #4233</a>): replaced the <code>epoll_wait</code> event loop with a polling loop that uses <code>unix.Recvfrom</code> with <code>MSG_DONTWAIT|MSG_PEEK</code> and a 10ms sleep interval. Not as efficient, but it doesn't call any blocked syscalls.</p>
+<p>For <strong>notify</strong>: rewrote the inotify event loop to use direct <code>unix.Read</code> calls on the inotify file descriptor and a signal pipe, with separate goroutines for each, instead of multiplexing with <code>epoll_wait</code>.</p>
+<p>Both changes used Go build tags so the original implementations are preserved on all other platforms:</p>
+<pre style="background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;JetBrains Mono&quot;, monospace; direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; line-height: 1.7; tab-size: 2; hyphens: none; padding: 1em; margin: 0px; overflow: auto; border-radius: 6px; font-size: 0.8125rem;"><code class="language-go" style="white-space: pre; background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;Fira Code&quot;, &quot;Fira Mono&quot;, Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace; direction: ltr; text-align: left; word-spacing: normal; word-break: normal; line-height: 1.5; tab-size: 2; hyphens: none;"><span><span class="token" style="color: rgb(92, 99, 112); font-style: italic;">//go:build android &amp;&amp; amd64</span></span></code></pre>
+<p>The original files got the inverse tag:</p>
+<pre style="background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;JetBrains Mono&quot;, monospace; direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; line-height: 1.7; tab-size: 2; hyphens: none; padding: 1em; margin: 0px; overflow: auto; border-radius: 6px; font-size: 0.8125rem;"><code class="language-go" style="white-space: pre; background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;Fira Code&quot;, &quot;Fira Mono&quot;, Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace; direction: ltr; text-align: left; word-spacing: normal; word-break: normal; line-height: 1.5; tab-size: 2; hyphens: none;"><span><span class="token" style="color: rgb(92, 99, 112); font-style: italic;">//go:build linux &amp;&amp; !(android &amp;&amp; amd64)</span></span></code></pre>
+<p>I also modified the mailserver ping logic to skip TCP health checks entirely on Android emulators, since the polling fallback was less reliable than the <code>epoll</code>-based version and mailserver selection doesn't matter in test environments.</p>
+<p>The <a href="https://github.com/status-im/status-legacy/pull/17773">final PR</a> in status-mobile was anticlimactic: 6 files changed, 6 additions, 6 deletions. Point to the fixed status-go, add <code>x86_64</code> to the ABI list, bump the Jenkins library version.</p>
+<h2 id="the-takeaway" class="group"><a href="#the-takeaway" class="no-underline hover:no-underline">The takeaway<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>The crash existed because two Go libraries made raw <code>epoll_wait</code> syscalls that Android's seccomp filter blocks on x86_64. On ARM and x86, the same syscall number maps to a different (allowed) call, or the seccomp policy is more permissive. The bug only appeared on x86_64 emulators running Android 11+, which is exactly the environment our CI used for end-to-end tests.</p>
+<p>What made this hard wasn't the fix. The fix was straightforward once I knew which syscall was being blocked and which libraries were making it. What made it hard was the distance between the symptom ("app crashes after creating a profile") and the cause ("a filesystem notification library is calling a blocked kernel syscall on this specific CPU architecture"). That distance is three months of ruling things out, tracing call stacks through four languages (TypeScript, ClojureScript, Java, Go), and learning more about Android's seccomp policy than anyone should have to.</p></div><div class="rule-fade mt-16 mb-10"></div><div id="support" class="scroll-mt-24 "><p class="label-mono text-slate mb-4"><a href="#support" class="no-underline hover:no-underline hover:text-burnt transition-colors">Support</a> · Optional and appreciated</p><div class="flex flex-wrap gap-3"><a href="https://github.com/sponsors/siddarthkay" target="_blank" rel="noopener noreferrer" class="hidden group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-4 h-4 text-burnt transition-transform duration-200 group-hover:scale-110"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>Sponsor on GitHub</span></a><a href="https://buymeacoffee.com/siddarthkay" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-beer w-4 h-4 text-burnt transition-transform duration-200 group-hover:rotate-[-12deg]"><path d="M17 11h1a3 3 0 0 1 0 6h-1"></path><path d="M9 12v6"></path><path d="M13 12v6"></path><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"></path><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path></svg><span>Buy me a beer</span></a></div><p class="font-sans text-slate/70 text-sm leading-relaxed mt-3 max-w-[56ch]">If something I've built or written saved you time, you can keep the lights on.</p></div><div><div class="rule-fade mt-12 mb-10"></div><h2 class="label-mono text-slate mb-6">Comments</h2><div id="graphcomment"></div></div><div class="rule-fade mt-12 mb-12"></div><div class="flex flex-col sm:flex-row justify-between gap-6"><a class="group flex flex-col gap-1 max-w-xs" href="/blog/react-native-upgrade-status-mobile"><span class="label-mono text-slate group-hover:text-burnt transition-colors">← Previous</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">Upgrading React Native from 0.63 to 0.73 in a production app</span></a><a class="group flex flex-col gap-1 max-w-xs text-right sm:items-end" href="/blog/ios-build-fails-xcodebuild-not-xcode"><span class="label-mono text-slate group-hover:text-burnt transition-colors">Next →</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">Six months of broken iOS builds, fixed by one environment variable</span></a></div></article></div></main><footer class="bg-midnight border-t border-parchment/[0.08] px-6 md:px-8"><div class="site-bar max-w-5xl mx-auto py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="relative flex h-2 w-2"><span class="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-burnt opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-burnt"></span></span><span class="font-mono text-[0.6875rem] text-parchment/40 uppercase tracking-widest">Busy · Requests considered</span></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5"><p class="font-sans text-parchment/40 text-sm">© 2026 Siddarth Kumar</p><span class="hidden sm:inline text-parchment/15 text-sm">·</span><p class="font-serif italic text-parchment/30 text-sm">Mindset is everything.</p></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"><span class="font-mono text-[0.6rem] text-parchment/30 tracking-wider">1 406 total views</span><a href="https://github.com/siddarthkay/siddarthkay.com/actions/runs/51938487176" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.6rem] text-parchment/30 hover:text-burnt transition-colors duration-200 tracking-wider">a7a2a63 · deployed just now</a></div></div></footer></div>
+    <noscript>
+      <h1>Siddarth Kumar - Infrastructure Engineer & DevOps</h1>
+      <p>I build and maintain the infrastructure behind decentralized software: CI/CD pipelines, multi-platform build systems, and Ethereum validator nodes. Currently at IFT.</p>
+      <nav>
+        <a href="/blog">Blog</a> |
+        <a href="/uses">Uses</a>
+      </nav>
+    </noscript>
+  
+
+
+  
+
+
+  </body>
+</html>

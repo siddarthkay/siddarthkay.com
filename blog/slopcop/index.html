@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>SlopCop: a pull request check for code nobody read | Siddarth Kumar</title>
+    <meta name="description" content="A small Go CLI and GitHub Action that fails when a change ships placeholders, empty catches and comments that repeat the code. 96 rules, no model calls." />
+    <meta name="author" content="Siddarth Kumar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d1426" />
+    <link rel="canonical" href="https://siddarthkay.com/blog/slopcop/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://siddarthkay.com/blog/slopcop/" />
+    <meta property="og:title" content="SlopCop: a pull request check for code nobody read | Siddarth Kumar" />
+    <meta property="og:description" content="A small Go CLI and GitHub Action that fails when a change ships placeholders, empty catches and comments that repeat the code. 96 rules, no model calls." />
+    <meta property="og:image" content="https://siddarthkay.com/og/slopcop.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SlopCop: a pull request check for code nobody read | Siddarth Kumar" />
+    <meta name="twitter:description" content="A small Go CLI and GitHub Action that fails when a change ships placeholders, empty catches and comments that repeat the code. 96 rules, no model calls." />
+    <meta name="twitter:image" content="https://siddarthkay.com/og/slopcop.png" />
+    <meta name="twitter:site" content="@siddarthkay" />
+
+    <!-- Analytics preconnect -->
+    <link rel="preconnect" href="https://siddarthkay.goatcounter.com" crossorigin />
+
+    <!-- Fonts: preload to avoid render blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" media="print" onload="this.media='all'" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Siddarth Kumar" href="https://siddarthkay.com/feed.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "SlopCop: a pull request check for code nobody read",
+      "description": "A small Go CLI and GitHub Action that fails when a change ships placeholders, empty catches and comments that repeat the code. 96 rules, no model calls.",
+      "datePublished": "2026-12-01",
+      "url": "https://siddarthkay.com/blog/slopcop/",
+      "author": {
+        "@type": "Person",
+        "name": "Siddarth Kumar",
+        "url": "https://siddarthkay.com"
+      }
+    }
+    </script>
+
+    <!-- Analytics -->
+    <script data-goatcounter="https://siddarthkay.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="/assets/index-CGHGJAw7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CYptQKlk.css">
+  </head>
+
+  <body>
+    
+    
+    <div id="root"><div class="paper-grain" aria-hidden="true"></div><div class="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-burnt"></div><header class="fixed top-[3px] left-0 right-0 z-50 border-b bg-midnight transition-colors duration-300 border-transparent"><div class="site-bar max-w-5xl mx-auto px-6 md:px-8 flex items-center justify-between h-12"><a class="font-serif text-parchment text-[0.9375rem] font-medium tracking-tight hover:text-burnt transition-colors duration-200" href="/">Siddarth Kumar</a><nav class="hidden md:flex items-center gap-8"><a href="#about" data-active="false" class="nav-link link-underline">About</a><a href="#experience" data-active="false" class="nav-link link-underline">Experience</a><a href="#projects" data-active="false" class="nav-link link-underline">Projects</a><a data-active="false" class="nav-link link-underline" href="/blog">Writing</a><a data-active="false" class="nav-link link-underline" href="/uses">Uses</a><a href="#contact" data-active="false" class="nav-link link-underline">Contact</a><button type="button" aria-label="Search posts" title="Search (⌘K)" class="flex items-center gap-2 font-mono text-[0.7rem] text-parchment/60 hover:text-parchment border border-parchment/15 hover:border-parchment/40 px-2 py-1 rounded-sm transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3 w-3"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><kbd class="text-[0.6rem] opacity-70">⌘K</kbd></button></nav><div class="md:hidden flex items-center gap-3"><button type="button" aria-label="Search posts" class="p-1.5 text-parchment/80 hover:text-burnt transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-4 w-4"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button><button aria-label="Toggle menu" class="flex flex-col gap-[5px] p-1"><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span></button></div></div></header><main class="min-h-screen pt-24 pb-32 px-6 md:px-8"><div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-parchment/95 backdrop-blur-sm border-t border-navy/[0.07] px-6 py-3"><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button></div></div><div class="post-shell"><aside class="post-rail"><nav aria-label="On this page" class="post-toc"><p class="label-mono text-slate">On this page</p><ul><li><a href="#it-doesn-t-detect-ai">It doesn't detect AI</a></li><li><a href="#no-model-calls">No model calls</a></li><li><a href="#i-ran-it-on-my-own-stuff">I ran it on my own stuff</a></li><li><a href="#how-to-use-it">How to use it</a></li><li><a href="#what-it-can-t-do">What it can't do</a></li></ul></nav><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button></div></aside><article class="min-w-0"><div class="mb-14" style="opacity: 1; transform: none;"><a class="font-mono text-xs uppercase tracking-widest text-slate hover:text-burnt transition-colors" href="/blog">← All posts</a></div><div style="opacity: 1; transform: none;"><div class="post-meta flex items-center gap-4 mb-6"><span class="label-mono text-burnt">December 2026</span><span class="label-mono text-slate/40">·</span><span class="label-mono text-slate">5 min read</span><span class="label-mono text-slate/40">·</span><span class="font-mono text-[0.6rem] tracking-wider text-slate/30">2 views</span></div><h1 class="font-serif text-navy text-3xl md:text-4xl lg:text-[2.6em] font-medium leading-tight lg:leading-[1.12] mb-6 text-balance">SlopCop: a pull request check for code nobody read</h1><p class="font-serif italic text-slate text-[1.15em] leading-relaxed mb-8 max-w-[32em]">A small Go CLI and GitHub Action that fails when a change ships placeholders, empty catches and comments that repeat the code. 96 rules, no model calls.</p><div class="post-meta flex flex-wrap gap-3 mb-10"><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Go</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">GitHub Actions</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Code Review</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">AI</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Open Source</span></div><div class="rule-fade mb-12"></div></div><div class="prose-blog" style="opacity: 1;"><p><img src="/blog/slopcop-banner.png" alt="SlopCop, an angry robot in a police cap, next to a citation listing the slop it found" class="wide"></p>
+<p>You have probably seen this pull request. The description is way too long. There is a comment above <code>form.append("file", file)</code> that says it appends the file to the form. Somewhere in the middle there is an empty <code>catch</code>.</p>
+<p>The person who opened it did not read it. Now you have to.</p>
+<p>I made <a href="https://github.com/siddarthkay/slopcop">SlopCop</a> for this. It's a small Go CLI and a GitHub Action, and it fails the check when it finds this stuff. It's open source and MIT licensed.</p>
+<pre><code>$ slopcop
+
+upload.ts
+      1  error  Placeholder left in. Implement it or delete it. artifact/placeholder
+      8  error  Empty catch. Handle the error or let it propagate. code/empty-catch
+
+2 errors in 1 file.
+</code></pre>
+<h2 id="it-doesn-t-detect-ai" class="group"><a href="#it-doesn-t-detect-ai" class="no-underline hover:no-underline">It doesn't detect AI<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>I use AI tools too, so I don't care who wrote the code. I care that someone read it before asking me to.</p>
+<p>SlopCop does not guess if a model wrote something. It looks for lines like <code>// In a real implementation, you would validate the file here</code>. If that is in your pull request, it fails. Doesn't matter if you wrote it or Claude did.</p>
+<h2 id="no-model-calls" class="group"><a href="#no-model-calls" class="no-underline hover:no-underline">No model calls<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>I could have asked an LLM if the diff looks bad. But then the answer changes on every run, and every push costs money.</p>
+<p>SlopCop uses regexes, line counts and real parsers. Same code, same answer, every time. And when it gets something wrong, you can see which rule did it.</p>
+<p>There are 96 rules. Some of my favourites:</p>
+<ul>
+<li><code>comment/redundant</code>: Comment restates the next line. Delete it.</li>
+<li><code>code/sleep-to-fix-race</code>: Sleep used as synchronisation. Wait on the condition instead.</li>
+<li><code>pr/checklist-theatre</code>: Self-graded checklist, all ticked, no evidence. Link the run instead.</li>
+<li><code>pr/vague-title</code>: Title says nothing. Name the thing that changed.</li>
+<li><code>density/em-dash</code>: Em dash on nearly every line. Rewrite with full stops.</li>
+</ul>
+<p><code>slopcop explain &lt;rule&gt;</code> shows examples of what a rule catches and what it ignores. The tests run on the same examples.</p>
+<p>A regex can't tell you if a function is too complicated. For that SlopCop runs <code>golangci-lint</code>, <code>ruff</code>, <code>eslint</code>, <code>clippy</code> or <code>semgrep</code> if you have them installed. If you don't, it skips them and tells you.</p>
+<h2 id="i-ran-it-on-my-own-stuff" class="group"><a href="#i-ran-it-on-my-own-stuff" class="no-underline hover:no-underline">I ran it on my own stuff<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>SyncUp, my file sync app: <strong>77 errors and 193 warnings</strong>. 52 of them are <code>code/log-and-swallow</code>, which means I catch an error, log it and do nothing else. Oops.</p>
+<p>This website, before this post: 15 errors. Two of them are in old blog posts, for the "it's not X, it's Y" sentence that chatbots love. This one is from <a href="/blog/building-this-site-lean">my post about this site</a>:</p>
+<blockquote>
+<p>That's not a limitation. It's the design.</p>
+</blockquote>
+<h2 id="how-to-use-it" class="group"><a href="#how-to-use-it" class="no-underline hover:no-underline">How to use it<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>Nobody wants 270 complaints about old code on day one. So on a pull request, SlopCop only checks the lines you added:</p>
+<pre style="background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;JetBrains Mono&quot;, monospace; direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; line-height: 1.7; tab-size: 2; hyphens: none; padding: 1em; margin: 0px; overflow: auto; border-radius: 6px; font-size: 0.8125rem;"><code class="language-yaml" style="white-space: pre; background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;Fira Code&quot;, &quot;Fira Mono&quot;, Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace; direction: ltr; text-align: left; word-spacing: normal; word-break: normal; line-height: 1.5; tab-size: 2; hyphens: none;"><span><span class="token key" style="color: rgb(209, 154, 102);">name</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> slopcop
+</span></span><span><span></span><span class="token key" style="color: rgb(209, 154, 102);">on</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> pull_request
+</span></span><span>
+</span><span><span></span><span class="token key" style="color: rgb(209, 154, 102);">permissions</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span>
+</span></span><span><span>  </span><span class="token key" style="color: rgb(209, 154, 102);">contents</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> read
+</span></span><span>
+</span><span><span></span><span class="token key" style="color: rgb(209, 154, 102);">jobs</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span>
+</span></span><span><span>  </span><span class="token key" style="color: rgb(209, 154, 102);">slopcop</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span>
+</span></span><span><span>    </span><span class="token key" style="color: rgb(209, 154, 102);">runs-on</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> ubuntu</span><span class="token" style="color: rgb(171, 178, 191);">-</span><span>latest
+</span></span><span><span>    </span><span class="token key" style="color: rgb(209, 154, 102);">steps</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span>
+</span></span><span><span>      </span><span class="token" style="color: rgb(171, 178, 191);">-</span><span> </span><span class="token key" style="color: rgb(209, 154, 102);">uses</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> actions/checkout@v7
+</span></span><span><span>        </span><span class="token key" style="color: rgb(209, 154, 102);">with</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">{</span><span> </span><span class="token key" style="color: rgb(209, 154, 102);">fetch-depth</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">0</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">}</span><span>
+</span></span><span><span>      </span><span class="token" style="color: rgb(171, 178, 191);">-</span><span> </span><span class="token key" style="color: rgb(209, 154, 102);">uses</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> siddarthkay/slopcop@v1</span></span></code></pre>
+<p>For the old code you have two options. <code>slopcop baseline</code> saves what is there today and ignores it from then on. Or <code>mode: inventory</code> puts all of it in one GitHub issue and keeps that issue updated.</p>
+<p>To run it on your machine:</p>
+<pre style="background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;JetBrains Mono&quot;, monospace; direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; line-height: 1.7; tab-size: 2; hyphens: none; padding: 1em; margin: 0px; overflow: auto; border-radius: 6px; font-size: 0.8125rem;"><code class="language-bash" style="white-space: pre; background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;Fira Code&quot;, &quot;Fira Mono&quot;, Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace; direction: ltr; text-align: left; word-spacing: normal; word-break: normal; line-height: 1.5; tab-size: 2; hyphens: none;"><span><span>go </span><span class="token" style="color: rgb(97, 175, 239);">install</span><span> github.com/siddarthkay/slopcop/cmd/slopcop@latest
+</span></span><span><span>slopcop </span><span class="token" style="color: rgb(97, 175, 239);">diff</span><span> main</span></span></code></pre>
+<p>It's fast. With only the built-in rules, it scans status-mobile (5,367 files) in 0.8 seconds on my M2.</p>
+<h2 id="what-it-can-t-do" class="group"><a href="#what-it-can-t-do" class="no-underline hover:no-underline">What it can't do<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>It can't tell you if the code is correct. You still have to read it.</p>
+<p>It also gets things wrong sometimes. For example, a CLI is supposed to print to stdout, but SlopCop will think you forgot a debug print. If a rule doesn't work for your repo, turn it off in <code>.slopcop.yaml</code>. I had to do that for SlopCop's own code too, because the rule files are full of slop examples.</p>
+<p>If it flags something it shouldn't, please <a href="https://github.com/siddarthkay/slopcop/issues">open an issue</a> and paste the line.</p>
+<p>Also, this post fails its own check. It has three errors, all from the bad lines I quoted above. SlopCop doesn't know I was quoting them.</p></div><div class="rule-fade mt-16 mb-10"></div><div id="support" class="scroll-mt-24 "><p class="label-mono text-slate mb-4"><a href="#support" class="no-underline hover:no-underline hover:text-burnt transition-colors">Support</a> · Optional and appreciated</p><div class="flex flex-wrap gap-3"><a href="https://github.com/sponsors/siddarthkay" target="_blank" rel="noopener noreferrer" class="hidden group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-4 h-4 text-burnt transition-transform duration-200 group-hover:scale-110"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>Sponsor on GitHub</span></a><a href="https://buymeacoffee.com/siddarthkay" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-beer w-4 h-4 text-burnt transition-transform duration-200 group-hover:rotate-[-12deg]"><path d="M17 11h1a3 3 0 0 1 0 6h-1"></path><path d="M9 12v6"></path><path d="M13 12v6"></path><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"></path><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path></svg><span>Buy me a beer</span></a></div><p class="font-sans text-slate/70 text-sm leading-relaxed mt-3 max-w-[56ch]">If something I've built or written saved you time, you can keep the lights on.</p></div><div><div class="rule-fade mt-12 mb-10"></div><h2 class="label-mono text-slate mb-6">Comments</h2><div id="graphcomment"></div></div><div class="rule-fade mt-12 mb-12"></div><div class="flex flex-col sm:flex-row justify-between gap-6"><a class="group flex flex-col gap-1 max-w-xs" href="/blog/null-pointer"><span class="label-mono text-slate group-hover:text-burnt transition-colors">← Previous</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">null-pointer: a mobile app for a social network that looks like a git log</span></a><a class="group flex flex-col gap-1 max-w-xs text-right sm:items-end" href="/blog/react-native-ios-on-linux"><span class="label-mono text-slate group-hover:text-burnt transition-colors">Next →</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">Building a React Native iOS app on a Linux GitHub runner</span></a></div></article></div></main><footer class="bg-midnight border-t border-parchment/[0.08] px-6 md:px-8"><div class="site-bar max-w-5xl mx-auto py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="relative flex h-2 w-2"><span class="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-burnt opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-burnt"></span></span><span class="font-mono text-[0.6875rem] text-parchment/40 uppercase tracking-widest">Busy · Requests considered</span></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5"><p class="font-sans text-parchment/40 text-sm">© 2026 Siddarth Kumar</p><span class="hidden sm:inline text-parchment/15 text-sm">·</span><p class="font-serif italic text-parchment/30 text-sm">Mindset is everything.</p></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"><span class="font-mono text-[0.6rem] text-parchment/30 tracking-wider">1 406 total views</span><a href="https://github.com/siddarthkay/siddarthkay.com/actions/runs/51938487176" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.6rem] text-parchment/30 hover:text-burnt transition-colors duration-200 tracking-wider">a7a2a63 · deployed just now</a></div></div></footer></div>
+    <noscript>
+      <h1>Siddarth Kumar - Infrastructure Engineer & DevOps</h1>
+      <p>I build and maintain the infrastructure behind decentralized software: CI/CD pipelines, multi-platform build systems, and Ethereum validator nodes. Currently at IFT.</p>
+      <nav>
+        <a href="/blog">Blog</a> |
+        <a href="/uses">Uses</a>
+      </nav>
+    </noscript>
+  
+
+
+  
+
+
+  </body>
+</html>

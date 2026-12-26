@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>&quot;missing symbol called&quot; and nothing else | Siddarth Kumar</title>
+    <meta name="description" content="Five words, no stack trace. A Go 1.20 regression left DNS symbols unresolved in our C-archive on macOS. Finding the symbol meant diffing the binaries." />
+    <meta name="author" content="Siddarth Kumar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d1426" />
+    <link rel="canonical" href="https://siddarthkay.com/blog/missing-symbol-called-macos-go/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://siddarthkay.com/blog/missing-symbol-called-macos-go/" />
+    <meta property="og:title" content="&quot;missing symbol called&quot; and nothing else | Siddarth Kumar" />
+    <meta property="og:description" content="Five words, no stack trace. A Go 1.20 regression left DNS symbols unresolved in our C-archive on macOS. Finding the symbol meant diffing the binaries." />
+    <meta property="og:image" content="https://siddarthkay.com/og/missing-symbol-called-macos-go.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="&quot;missing symbol called&quot; and nothing else | Siddarth Kumar" />
+    <meta name="twitter:description" content="Five words, no stack trace. A Go 1.20 regression left DNS symbols unresolved in our C-archive on macOS. Finding the symbol meant diffing the binaries." />
+    <meta name="twitter:image" content="https://siddarthkay.com/og/missing-symbol-called-macos-go.png" />
+    <meta name="twitter:site" content="@siddarthkay" />
+
+    <!-- Analytics preconnect -->
+    <link rel="preconnect" href="https://siddarthkay.goatcounter.com" crossorigin />
+
+    <!-- Fonts: preload to avoid render blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" media="print" onload="this.media='all'" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Siddarth Kumar" href="https://siddarthkay.com/feed.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "\"missing symbol called\" and nothing else",
+      "description": "Five words, no stack trace. A Go 1.20 regression left DNS symbols unresolved in our C-archive on macOS. Finding the symbol meant diffing the binaries.",
+      "datePublished": "2024-05-01",
+      "url": "https://siddarthkay.com/blog/missing-symbol-called-macos-go/",
+      "author": {
+        "@type": "Person",
+        "name": "Siddarth Kumar",
+        "url": "https://siddarthkay.com"
+      }
+    }
+    </script>
+
+    <!-- Analytics -->
+    <script data-goatcounter="https://siddarthkay.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="/assets/index-CGHGJAw7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CYptQKlk.css">
+  </head>
+
+  <body>
+    
+    
+    <div id="root"><div class="paper-grain" aria-hidden="true"></div><div class="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-burnt"></div><header class="fixed top-[3px] left-0 right-0 z-50 border-b bg-midnight transition-colors duration-300 border-transparent"><div class="site-bar max-w-5xl mx-auto px-6 md:px-8 flex items-center justify-between h-12"><a class="font-serif text-parchment text-[0.9375rem] font-medium tracking-tight hover:text-burnt transition-colors duration-200" href="/">Siddarth Kumar</a><nav class="hidden md:flex items-center gap-8"><a href="#about" data-active="false" class="nav-link link-underline">About</a><a href="#experience" data-active="false" class="nav-link link-underline">Experience</a><a href="#projects" data-active="false" class="nav-link link-underline">Projects</a><a data-active="false" class="nav-link link-underline" href="/blog">Writing</a><a data-active="false" class="nav-link link-underline" href="/uses">Uses</a><a href="#contact" data-active="false" class="nav-link link-underline">Contact</a><button type="button" aria-label="Search posts" title="Search (⌘K)" class="flex items-center gap-2 font-mono text-[0.7rem] text-parchment/60 hover:text-parchment border border-parchment/15 hover:border-parchment/40 px-2 py-1 rounded-sm transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3 w-3"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><kbd class="text-[0.6rem] opacity-70">⌘K</kbd></button></nav><div class="md:hidden flex items-center gap-3"><button type="button" aria-label="Search posts" class="p-1.5 text-parchment/80 hover:text-burnt transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-4 w-4"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button><button aria-label="Toggle menu" class="flex flex-col gap-[5px] p-1"><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span></button></div></div></header><main class="min-h-screen pt-24 pb-32 px-6 md:px-8"><div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-parchment/95 backdrop-blur-sm border-t border-navy/[0.07] px-6 py-3"><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button><span class="font-mono text-slate/40 tracking-wider text-[0.7rem]">3</span></div></div><div class="post-shell"><aside class="post-rail"><nav aria-label="On this page" class="post-toc"><p class="label-mono text-slate">On this page</p><ul><li><a href="#context">Context</a></li><li><a href="#step-1-remote-debugging">Step 1: remote debugging</a></li><li><a href="#step-2-catching-the-signal">Step 2: catching the signal</a></li><li><a href="#step-3-dyld-diagnostics">Step 3: dyld diagnostics</a></li><li><a href="#step-4-diffing-the-binaries">Step 4: diffing the binaries</a></li><li><a href="#the-fix">The fix</a></li><li><a href="#why-writing-it-down-mattered">Why writing it down mattered</a></li></ul></nav><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button><span class="font-mono text-slate/40 tracking-wider text-[0.7rem]">3</span></div></aside><article class="min-w-0"><div class="mb-14" style="opacity: 1; transform: none;"><a class="font-mono text-xs uppercase tracking-widest text-slate hover:text-burnt transition-colors" href="/blog">← All posts</a></div><div style="opacity: 1; transform: none;"><div class="post-meta flex items-center gap-4 mb-6"><span class="label-mono text-burnt">May 2024</span><span class="label-mono text-slate/40">·</span><span class="label-mono text-slate">8 min read</span><span class="label-mono text-slate/40">·</span><span class="font-mono text-[0.6rem] tracking-wider text-slate/30">8 views</span></div><h1 class="font-serif text-navy text-3xl md:text-4xl lg:text-[2.6em] font-medium leading-tight lg:leading-[1.12] mb-6 text-balance">"missing symbol called" and nothing else</h1><p class="font-serif italic text-slate text-[1.15em] leading-relaxed mb-8 max-w-[32em]">Five words, no stack trace. A Go 1.20 regression left DNS symbols unresolved in our C-archive on macOS. Finding the symbol meant diffing the binaries.</p><div class="post-meta flex flex-wrap gap-3 mb-10"><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Go</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">macOS</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Debugging</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Nix</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">CI/CD</span></div><div class="rule-fade mb-12"></div></div><div class="prose-blog" style="opacity: 1;"><p>Five words in the terminal. No stack trace, no error code, no file name. Just:</p>
+<pre><code>dyld[30877]: missing symbol called
+</code></pre>
+<p>Then the process dies. That was the entire error message we got when trying to run integration tests on macOS after upgrading Go from 1.19 to 1.20.</p>
+<h2 id="context" class="group"><a href="#context" class="no-underline hover:no-underline">Context<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>Status has a Go backend (<code>status-go</code>) that gets compiled into a C-archive (<code>libstatus.a</code>) and loaded as a native Node.js addon during contract tests. This worked fine with Go 1.19. After bumping to 1.20, the tests crashed on macOS ARM processors with that useless <code>missing symbol called</code> error. Linux was fine.</p>
+<p>We had a <a href="https://github.com/status-im/status-mobile/pull/19965">temporary workaround</a>: force macOS to keep building with Go 1.19 while Linux used 1.20. Ugly, but it kept developers unblocked. Then status-go bumped <code>go-waku</code>, pulling in <code>quic-go</code> and other dependencies that were incompatible with Go 1.19. The workaround was dead.</p>
+<p>I <a href="https://github.com/status-im/status-legacy/issues/20135">opened the issue</a> and laid out three options: (a) tell developers to stop using macOS, (b) revert the status-go dependency bump, or (c) find the actual missing symbol. None of us wanted (a) or (b).</p>
+<h2 id="step-1-remote-debugging" class="group"><a href="#step-1-remote-debugging" class="no-underline hover:no-underline">Step 1: remote debugging<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>I added <code>--trace-warnings --trace-uncaught --inspect-brk</code> to the node process and connected via <code>chrome://inspect</code>. Set breakpoints on both caught and uncaught exceptions.</p>
+<p>The debugger caught errors about missing <code>bufferutil</code> and <code>utf-8-validate</code> modules from <code>@walletconnect</code>'s WebSocket library. This looked like a lead, but I had to prove it. I ripped out all <code>@walletconnect</code> dependencies and their test references. The error messages disappeared but the crash was identical. The WebSocket modules were a red herring.</p>
+<p>The real cause had to be macOS-specific. Node module resolution errors are platform-agnostic.</p>
+<h2 id="step-2-catching-the-signal" class="group"><a href="#step-2-catching-the-signal" class="no-underline hover:no-underline">Step 2: catching the signal<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>The crash was happening below JavaScript, in the native addon layer. I added a signal handler in <code>modules/react-native-status/nodejs/status.cpp</code>:</p>
+<pre style="background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;JetBrains Mono&quot;, monospace; direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; line-height: 1.7; tab-size: 2; hyphens: none; padding: 1em; margin: 0px; overflow: auto; border-radius: 6px; font-size: 0.8125rem;"><code class="language-cpp" style="white-space: pre; background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;Fira Code&quot;, &quot;Fira Mono&quot;, Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace; direction: ltr; text-align: left; word-spacing: normal; word-break: normal; line-height: 1.5; tab-size: 2; hyphens: none;"><span><span class="token macro directive-hash" style="color: rgb(224, 108, 117);">#</span><span class="token macro directive" style="color: rgb(198, 120, 221);">include</span><span class="token macro" style="color: rgb(224, 108, 117);"> </span><span class="token macro" style="color: rgb(152, 195, 121);">&lt;execinfo.h&gt;</span><span>
+</span></span><span><span></span><span class="token macro directive-hash" style="color: rgb(224, 108, 117);">#</span><span class="token macro directive" style="color: rgb(198, 120, 221);">include</span><span class="token macro" style="color: rgb(224, 108, 117);"> </span><span class="token macro" style="color: rgb(152, 195, 121);">&lt;signal.h&gt;</span><span>
+</span></span><span>
+</span><span><span></span><span class="token" style="color: rgb(198, 120, 221);">void</span><span> </span><span class="token" style="color: rgb(97, 175, 239);">SignalHandler</span><span class="token" style="color: rgb(171, 178, 191);">(</span><span class="token" style="color: rgb(198, 120, 221);">int</span><span> signal</span><span class="token" style="color: rgb(171, 178, 191);">)</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">{</span><span>
+</span></span><span><span>    </span><span class="token" style="color: rgb(198, 120, 221);">void</span><span> </span><span class="token" style="color: rgb(97, 175, 239);">*</span><span>array</span><span class="token" style="color: rgb(171, 178, 191);">[</span><span class="token" style="color: rgb(209, 154, 102);">50</span><span class="token" style="color: rgb(171, 178, 191);">]</span><span class="token" style="color: rgb(171, 178, 191);">;</span><span>
+</span></span><span><span>    </span><span class="token" style="color: rgb(198, 120, 221);">int</span><span> size </span><span class="token" style="color: rgb(97, 175, 239);">=</span><span> </span><span class="token" style="color: rgb(97, 175, 239);">backtrace</span><span class="token" style="color: rgb(171, 178, 191);">(</span><span>array</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">50</span><span class="token" style="color: rgb(171, 178, 191);">)</span><span class="token" style="color: rgb(171, 178, 191);">;</span><span>
+</span></span><span><span>    </span><span class="token" style="color: rgb(97, 175, 239);">backtrace_symbols_fd</span><span class="token" style="color: rgb(171, 178, 191);">(</span><span>array</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span> size</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span> STDERR_FILENO</span><span class="token" style="color: rgb(171, 178, 191);">)</span><span class="token" style="color: rgb(171, 178, 191);">;</span><span>
+</span></span><span><span>    </span><span class="token" style="color: rgb(97, 175, 239);">exit</span><span class="token" style="color: rgb(171, 178, 191);">(</span><span class="token" style="color: rgb(209, 154, 102);">1</span><span class="token" style="color: rgb(171, 178, 191);">)</span><span class="token" style="color: rgb(171, 178, 191);">;</span><span>
+</span></span><span><span></span><span class="token" style="color: rgb(171, 178, 191);">}</span></span></code></pre>
+<p>Registered it for <code>SIGABRT</code> and <code>SIGSEGV</code>. Now when the crash happened, I got a backtrace:</p>
+<pre><code>dyld -&gt; abort_with_payload_wrapper_internal
+runtime.syscall.abi0
+runtime.asmcgocall.abi0
+</code></pre>
+<p>The dynamic linker was aborting during a Go runtime syscall through the cgo bridge. The missing symbol was needed at the boundary between Go's compiled C-archive and the macOS system libraries. But which symbol?</p>
+<h2 id="step-3-dyld-diagnostics" class="group"><a href="#step-3-dyld-diagnostics" class="no-underline hover:no-underline">Step 3: dyld diagnostics<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>I added <code>DYLD_PRINT_APIS=1 DYLD_PRINT_BINDINGS=1</code> to the environment to make the macOS dynamic linker print every binding operation. This produced a wall of output showing every symbol being resolved, but the crash happened before any useful metadata about the failing symbol was printed. The linker aborted before it could tell me what it was looking for.</p>
+<h2 id="step-4-diffing-the-binaries" class="group"><a href="#step-4-diffing-the-binaries" class="no-underline hover:no-underline">Step 4: diffing the binaries<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>This was the approach that cracked it. Instead of trying to catch the error at runtime, I compared the compiled artifacts:</p>
+<ol>
+<li>Built <code>libstatus.a</code> with Go 1.19 using a known-good status-go tag</li>
+<li>Ran <code>nm -u result/libstatus.a &gt; go-119-symbols.log</code> to dump all undefined symbols</li>
+<li>Removed the Go 1.19 hack, rebuilt with Go 1.20</li>
+<li>Ran <code>nm -u result/libstatus.a &gt; go-120-symbols.log</code></li>
+<li>Diffed the two files</li>
+</ol>
+<p>The diff showed symbols related to <code>resolv</code> that were present as undefined in the Go 1.20 build but not in 1.19. Immediately familiar. This was a known Go 1.20 regression on Darwin, documented in two upstream issues (<a href="https://github.com/golang/go/issues/58416">#58416</a>, <a href="https://github.com/golang/go/issues/58159">#58159</a>). Go 1.20 changed how DNS resolution symbols were handled when building C-archives on macOS, leaving <code>resolv</code> symbols unresolved.</p>
+<h2 id="the-fix" class="group"><a href="#the-fix" class="no-underline hover:no-underline">The fix<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p><img src="/blog/go-darwin-symbol-diff.svg" alt="Side-by-side nm -u output: Go 1.19 resolves all 42 undefined symbols, Go 1.20 adds five libresolv symbols that dyld cannot find, causing the &quot;missing symbol called&quot; abort"></p>
+<p><a href="https://github.com/status-im/status-legacy/pull/20248">PR #20248</a>. One Nix file changed, +7/-7 lines. Two flags added to the Go build, Darwin-only:</p>
+<ol>
+<li><code>-ldflags=-extldflags=-lresolv</code> to tell the external linker to link against <code>libresolv</code></li>
+<li>The <code>netgo</code> build tag to force Go's pure-Go DNS resolver, avoiding the cgo-based resolver that relied on the missing symbols</li>
+</ol>
+<p>The old Go 1.19 workaround was removed entirely. macOS now builds with the same Go version as Linux.</p>
+<p>I initially applied the flags unconditionally, which broke Linux CI. Wrapped them in <code>lib.optionalString stdenv.isDarwin</code> and everything went green.</p>
+<h2 id="why-writing-it-down-mattered" class="group"><a href="#why-writing-it-down-mattered" class="no-underline hover:no-underline">Why writing it down mattered<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>This bug had been floating around as tribal knowledge for weeks. People knew "tests don't work on macOS with Go 1.20" and the workaround was "use Go 1.19." Nobody had written down what was actually failing or what had been tried.</p>
+<p>The moment I opened the issue and started documenting each step, the debugging became directional instead of circular. Step 1 eliminated the JavaScript layer. Step 2 confirmed the crash was in the native/cgo boundary. Step 3 showed the dynamic linker was the actor. Step 4 found the symbol.</p>
+<p>Each step narrowed the search space. Each step was written down so I wouldn't repeat work or forget what I'd already ruled out. The fix took eight days from issue open to merge. Without the written trail, I'd probably still be re-trying things I'd already tried.</p>
+<p>The lesson isn't about Go or macOS or <code>libresolv</code>. It's about writing things down. A bug that lives in Discord messages and verbal complaints stays unsolved. A bug that lives in an issue with documented steps gets fixed, because every failed attempt is progress you can build on instead of progress you forget.</p></div><div class="rule-fade mt-16 mb-10"></div><div id="support" class="scroll-mt-24 "><p class="label-mono text-slate mb-4"><a href="#support" class="no-underline hover:no-underline hover:text-burnt transition-colors">Support</a> · Optional and appreciated</p><div class="flex flex-wrap gap-3"><a href="https://github.com/sponsors/siddarthkay" target="_blank" rel="noopener noreferrer" class="hidden group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-4 h-4 text-burnt transition-transform duration-200 group-hover:scale-110"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>Sponsor on GitHub</span></a><a href="https://buymeacoffee.com/siddarthkay" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-beer w-4 h-4 text-burnt transition-transform duration-200 group-hover:rotate-[-12deg]"><path d="M17 11h1a3 3 0 0 1 0 6h-1"></path><path d="M9 12v6"></path><path d="M13 12v6"></path><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"></path><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path></svg><span>Buy me a beer</span></a></div><p class="font-sans text-slate/70 text-sm leading-relaxed mt-3 max-w-[56ch]">If something I've built or written saved you time, you can keep the lights on.</p></div><div><div class="rule-fade mt-12 mb-10"></div><h2 class="label-mono text-slate mb-6">Comments</h2><div id="graphcomment"></div></div><div class="rule-fade mt-12 mb-12"></div><div class="flex flex-col sm:flex-row justify-between gap-6"><a class="group flex flex-col gap-1 max-w-xs" href="/blog/left-third-party-docker-behind"><span class="label-mono text-slate group-hover:text-burnt transition-colors">← Previous</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">Why I left third-party Docker images behind</span></a><a class="group flex flex-col gap-1 max-w-xs text-right sm:items-end" href="/blog/react-native-upgrade-status-mobile"><span class="label-mono text-slate group-hover:text-burnt transition-colors">Next →</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">Upgrading React Native from 0.63 to 0.73 in a production app</span></a></div></article></div></main><footer class="bg-midnight border-t border-parchment/[0.08] px-6 md:px-8"><div class="site-bar max-w-5xl mx-auto py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="relative flex h-2 w-2"><span class="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-burnt opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-burnt"></span></span><span class="font-mono text-[0.6875rem] text-parchment/40 uppercase tracking-widest">Busy · Requests considered</span></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5"><p class="font-sans text-parchment/40 text-sm">© 2026 Siddarth Kumar</p><span class="hidden sm:inline text-parchment/15 text-sm">·</span><p class="font-serif italic text-parchment/30 text-sm">Mindset is everything.</p></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"><span class="font-mono text-[0.6rem] text-parchment/30 tracking-wider">1 406 total views</span><a href="https://github.com/siddarthkay/siddarthkay.com/actions/runs/51938487176" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.6rem] text-parchment/30 hover:text-burnt transition-colors duration-200 tracking-wider">a7a2a63 · deployed just now</a></div></div></footer></div>
+    <noscript>
+      <h1>Siddarth Kumar - Infrastructure Engineer & DevOps</h1>
+      <p>I build and maintain the infrastructure behind decentralized software: CI/CD pipelines, multi-platform build systems, and Ethereum validator nodes. Currently at IFT.</p>
+      <nav>
+        <a href="/blog">Blog</a> |
+        <a href="/uses">Uses</a>
+      </nav>
+    </noscript>
+  
+
+
+  
+
+
+  </body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>null-pointer: a mobile app for a social network that looks like a git log | Siddarth Kumar</title>
+    <meta name="description" content="devnull launched as a website, so I built an iOS and Android app for it. It has a widget, works offline and has no passwords." />
+    <meta name="author" content="Siddarth Kumar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d1426" />
+    <link rel="canonical" href="https://siddarthkay.com/blog/null-pointer/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://siddarthkay.com/blog/null-pointer/" />
+    <meta property="og:title" content="null-pointer: a mobile app for a social network that looks like a git log | Siddarth Kumar" />
+    <meta property="og:description" content="devnull launched as a website, so I built an iOS and Android app for it. It has a widget, works offline and has no passwords." />
+    <meta property="og:image" content="https://siddarthkay.com/og/null-pointer.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="null-pointer: a mobile app for a social network that looks like a git log | Siddarth Kumar" />
+    <meta name="twitter:description" content="devnull launched as a website, so I built an iOS and Android app for it. It has a widget, works offline and has no passwords." />
+    <meta name="twitter:image" content="https://siddarthkay.com/og/null-pointer.png" />
+    <meta name="twitter:site" content="@siddarthkay" />
+
+    <!-- Analytics preconnect -->
+    <link rel="preconnect" href="https://siddarthkay.goatcounter.com" crossorigin />
+
+    <!-- Fonts: preload to avoid render blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" media="print" onload="this.media='all'" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Siddarth Kumar" href="https://siddarthkay.com/feed.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "null-pointer: a mobile app for a social network that looks like a git log",
+      "description": "devnull launched as a website, so I built an iOS and Android app for it. It has a widget, works offline and has no passwords.",
+      "datePublished": "2026-12-01",
+      "url": "https://siddarthkay.com/blog/null-pointer/",
+      "author": {
+        "@type": "Person",
+        "name": "Siddarth Kumar",
+        "url": "https://siddarthkay.com"
+      }
+    }
+    </script>
+
+    <!-- Analytics -->
+    <script data-goatcounter="https://siddarthkay.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="/assets/index-CGHGJAw7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CYptQKlk.css">
+  </head>
+
+  <body>
+    
+    
+    <div id="root"><div class="paper-grain" aria-hidden="true"></div><div class="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-burnt"></div><header class="fixed top-[3px] left-0 right-0 z-50 border-b bg-midnight transition-colors duration-300 border-transparent"><div class="site-bar max-w-5xl mx-auto px-6 md:px-8 flex items-center justify-between h-12"><a class="font-serif text-parchment text-[0.9375rem] font-medium tracking-tight hover:text-burnt transition-colors duration-200" href="/">Siddarth Kumar</a><nav class="hidden md:flex items-center gap-8"><a href="#about" data-active="false" class="nav-link link-underline">About</a><a href="#experience" data-active="false" class="nav-link link-underline">Experience</a><a href="#projects" data-active="false" class="nav-link link-underline">Projects</a><a data-active="false" class="nav-link link-underline" href="/blog">Writing</a><a data-active="false" class="nav-link link-underline" href="/uses">Uses</a><a href="#contact" data-active="false" class="nav-link link-underline">Contact</a><button type="button" aria-label="Search posts" title="Search (⌘K)" class="flex items-center gap-2 font-mono text-[0.7rem] text-parchment/60 hover:text-parchment border border-parchment/15 hover:border-parchment/40 px-2 py-1 rounded-sm transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3 w-3"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><kbd class="text-[0.6rem] opacity-70">⌘K</kbd></button></nav><div class="md:hidden flex items-center gap-3"><button type="button" aria-label="Search posts" class="p-1.5 text-parchment/80 hover:text-burnt transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-4 w-4"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button><button aria-label="Toggle menu" class="flex flex-col gap-[5px] p-1"><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span></button></div></div></header><main class="min-h-screen pt-24 pb-32 px-6 md:px-8"><div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-parchment/95 backdrop-blur-sm border-t border-navy/[0.07] px-6 py-3"><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button></div></div><div class="post-shell"><aside class="post-rail"><nav aria-label="On this page" class="post-toc"><p class="label-mono text-slate">On this page</p><ul><li><a href="#the-widget">The widget</a></li><li><a href="#more-things-i-like">More things I like</a></li><li><a href="#there-is-no-password">There is no password</a></li><li><a href="#f-droid-wanted-the-same-apk">F-Droid wanted the same APK</a></li><li><a href="#push-notifications">Push notifications</a></li><li><a href="#what-s-next">What's next</a></li></ul></nav><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button></div></aside><article class="min-w-0"><div class="mb-14" style="opacity: 1; transform: none;"><a class="font-mono text-xs uppercase tracking-widest text-slate hover:text-burnt transition-colors" href="/blog">← All posts</a></div><div style="opacity: 1; transform: none;"><div class="post-meta flex items-center gap-4 mb-6"><span class="label-mono text-burnt">December 2026</span><span class="label-mono text-slate/40">·</span><span class="label-mono text-slate">4 min read</span><span class="label-mono text-slate/40">·</span><span class="font-mono text-[0.6rem] tracking-wider text-slate/30">3 views</span></div><h1 class="font-serif text-navy text-3xl md:text-4xl lg:text-[2.6em] font-medium leading-tight lg:leading-[1.12] mb-6 text-balance">null-pointer: a mobile app for a social network that looks like a git log</h1><p class="font-serif italic text-slate text-[1.15em] leading-relaxed mb-8 max-w-[32em]">devnull launched as a website, so I built an iOS and Android app for it. It has a widget, works offline and has no passwords.</p><div class="post-meta flex flex-wrap gap-3 mb-10"><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">React Native</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Expo</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">iOS</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Android</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">F-Droid</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Open Source</span></div><div class="rule-fade mb-12"></div></div><div class="prose-blog" style="opacity: 1;"><p><a href="https://dev-null.sh">devnull</a> is a social network for developers that looks like a git log. Your posts are commits, replies are branches, and you sign in with GitHub.</p>
+<p>When it launched it was only a website. I wanted a good mobile experience, so I built an app for it. It's called null-pointer. It's free, <a href="https://github.com/siddarthkay/null-pointer">open source</a>, and you can get it on the <a href="https://apps.apple.com/us/app/null-pointer/id6825179027">App Store</a> and <a href="https://f-droid.org/packages/com.siddarthkay.nullpointer/">F-Droid</a>.</p>
+<p><img src="/blog/null-pointer-screens.png" alt="Four screens from null-pointer: sign in, the log, notifications and a profile" class="wide"></p>
+<p>I joined devnull on October 20th and started on the app the same night. I posted "mobile app gonna be sick". A bit later I had it running on Android too, and posted "not bad on android either, its almost 2am i should get some sleep".</p>
+<p>On October 31st it was on the App Store.</p>
+<h2 id="the-widget" class="group"><a href="#the-widget" class="no-underline hover:no-underline">The widget<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>This is my favourite part. I can glance at it and only open the app when I see something interesting.</p>
+<p><img src="/blog/null-pointer-widget-android.webp" alt="The null-pointer widget on a Pixel home screen, with a 4 day streak"> <img src="/blog/null-pointer-widget-ios.webp" alt="The large null-pointer widget on an iPhone, with a 13 day streak and the latest commits"></p>
+<p>The first one is on my Pixel and the second one is on my iPhone. It shows your streak, the last seven days, your rank and your badges. If you make it bigger, it also runs <code>git log --following</code> and shows the latest commits from people you follow. Tap one to open it.</p>
+<h2 id="more-things-i-like" class="group"><a href="#more-things-i-like" class="no-underline hover:no-underline">More things I like<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p><img src="/blog/null-pointer-code.webp" alt="The composer showing a preview of a commit with highlighted PHP code"> <img src="/blog/null-pointer-grep.webp" alt="Searching commits with a grep prompt"> <img src="/blog/null-pointer-offline.webp" alt="The log while offline, reading from cache"></p>
+<ul>
+<li><strong>Code looks like code.</strong> Paste some code and the app sees that it's code, guesses the language and offers to put it in a code block. You can preview it before you post.</li>
+<li><strong>Search is <code>grep</code>.</strong> You type after a <code>$ grep</code> prompt and it finds people and commits.</li>
+<li><strong>It works offline.</strong> You can read what's in the cache. If you write a commit, it waits on your phone and goes out when you are back online.</li>
+<li><strong>Share from any app.</strong> Share a link, some text or a screenshot to null-pointer and it opens in a new commit.</li>
+<li><strong>Share a commit as an image.</strong> It makes a clean picture of the commit that you can post anywhere.</li>
+<li><strong>Voice notes</strong> in private messages.</li>
+</ul>
+<h2 id="there-is-no-password" class="group"><a href="#there-is-no-password" class="no-underline hover:no-underline">There is no password<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>When you open the app for the first time, it makes an SSH key on your phone. Then you sign in with GitHub on devnull's website, and devnull approves that key.</p>
+<p>After that the app signs every request with the key. This is what it signs when you post a commit:</p>
+<pre><code>1700000000
+abc123
+POST
+/api/v1/commits
+{"body":"hello /dev/null"}
+</code></pre>
+<p>That's the time, a random value, the method, the path and the body. The server checks the signature, and that's the whole login. There is no token to steal, and the key never leaves your phone. If you lose the phone, you remove its key in your devnull settings.</p>
+<p>It's the same signature you get from <code>ssh-keygen -Y sign</code>. There is no <code>ssh-keygen</code> on a phone, so I wrote that part in TypeScript. My tests then run the real <code>ssh-keygen -Y verify</code> on it to check that I got it right.</p>
+<h2 id="f-droid-wanted-the-same-apk" class="group"><a href="#f-droid-wanted-the-same-apk" class="no-underline hover:no-underline">F-Droid wanted the same APK<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>F-Droid builds your app from source and compares it with the APK you released. They have to match exactly. Mine did not, for three reasons:</p>
+<ul>
+<li>React Native puts the IP address of the build machine in the APK.</li>
+<li>The C++ compiler puts the full path of the source files in the native libraries.</li>
+<li>The linker adds a build ID, and that changes when the paths change.</li>
+</ul>
+<p>I fixed all three in <a href="https://github.com/siddarthkay/null-pointer/blob/master/plugins/with-reproducible-build.js">one small Expo plugin</a>. If you want your Expo app on F-Droid, you can copy it.</p>
+<p>I opened the request on October 21st and it was merged on November 3rd. A few days later it was at the top of F-Droid's social network list. Lets gooo.</p>
+<h2 id="push-notifications" class="group"><a href="#push-notifications" class="no-underline hover:no-underline">Push notifications<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>The app does not have these yet. I asked about them on my second day, but devnull could not send push notifications to phones back then. So I looked at what I could do on my own.</p>
+<p><strong>Check in the background.</strong> The app wakes up, asks devnull if there is something new, and shows a notification. I built this one. But Android only lets you do that every 15 minutes, and iOS decides by itself when to run it. That was too slow, so I did not ship it.</p>
+<p><strong>Run a relay.</strong> In late October devnull added push notifications for browsers. For those, devnull sends a request to a push service run by Google, Apple or Mozilla. I wanted to run a small server that acts like one of those services. devnull would send the push to my relay, and my relay would pass it on to your phone.</p>
+<p><img src="/blog/null-pointer-relay.svg" alt="The relay idea: devnull sends an empty push to the relay, the relay wakes up the phone, and the phone gets the message from devnull itself" class="wide"></p>
+<p>What I liked about this is that those pushes are empty. They only say that something happened. So my relay would never see your messages or who you are. Your phone would wake up and get the message from devnull itself.</p>
+<p>I had the whole thing planned. But it's one more server to run, and you would have to trust me with it.</p>
+<p>Then in November devnull added its own push notifications for phones. So I don't need the relay any more, I will just use the official one. I still have to add it to the app.</p>
+<h2 id="what-s-next" class="group"><a href="#what-s-next" class="no-underline hover:no-underline">What's next<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>Guilds, organizations, live streams and calls are already in the code, but not in a release yet. It's not on Google Play yet either.</p>
+<p>If you try it and something breaks, please <a href="https://github.com/siddarthkay/null-pointer/issues">open an issue</a>. I'm <a href="https://dev-null.sh/@siddarthkay">@siddarthkay</a> on devnull, come say hi.</p></div><div class="rule-fade mt-16 mb-10"></div><div id="support" class="scroll-mt-24 "><p class="label-mono text-slate mb-4"><a href="#support" class="no-underline hover:no-underline hover:text-burnt transition-colors">Support</a> · Optional and appreciated</p><div class="flex flex-wrap gap-3"><a href="https://github.com/sponsors/siddarthkay" target="_blank" rel="noopener noreferrer" class="hidden group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-4 h-4 text-burnt transition-transform duration-200 group-hover:scale-110"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>Sponsor on GitHub</span></a><a href="https://buymeacoffee.com/siddarthkay" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-beer w-4 h-4 text-burnt transition-transform duration-200 group-hover:rotate-[-12deg]"><path d="M17 11h1a3 3 0 0 1 0 6h-1"></path><path d="M9 12v6"></path><path d="M13 12v6"></path><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"></path><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path></svg><span>Buy me a beer</span></a></div><p class="font-sans text-slate/70 text-sm leading-relaxed mt-3 max-w-[56ch]">If something I've built or written saved you time, you can keep the lights on.</p></div><div><div class="rule-fade mt-12 mb-10"></div><h2 class="label-mono text-slate mb-6">Comments</h2><div id="graphcomment"></div></div><div class="rule-fade mt-12 mb-12"></div><div class="flex flex-col sm:flex-row justify-between gap-6"><a class="group flex flex-col gap-1 max-w-xs text-right sm:items-end" href="/blog/slopcop"><span class="label-mono text-slate group-hover:text-burnt transition-colors">Next →</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">SlopCop: a pull request check for code nobody read</span></a></div></article></div></main><footer class="bg-midnight border-t border-parchment/[0.08] px-6 md:px-8"><div class="site-bar max-w-5xl mx-auto py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="relative flex h-2 w-2"><span class="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-burnt opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-burnt"></span></span><span class="font-mono text-[0.6875rem] text-parchment/40 uppercase tracking-widest">Busy · Requests considered</span></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5"><p class="font-sans text-parchment/40 text-sm">© 2026 Siddarth Kumar</p><span class="hidden sm:inline text-parchment/15 text-sm">·</span><p class="font-serif italic text-parchment/30 text-sm">Mindset is everything.</p></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"><span class="font-mono text-[0.6rem] text-parchment/30 tracking-wider">1 406 total views</span><a href="https://github.com/siddarthkay/siddarthkay.com/actions/runs/51938487176" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.6rem] text-parchment/30 hover:text-burnt transition-colors duration-200 tracking-wider">a7a2a63 · deployed just now</a></div></div></footer></div>
+    <noscript>
+      <h1>Siddarth Kumar - Infrastructure Engineer & DevOps</h1>
+      <p>I build and maintain the infrastructure behind decentralized software: CI/CD pipelines, multi-platform build systems, and Ethereum validator nodes. Currently at IFT.</p>
+      <nav>
+        <a href="/blog">Blog</a> |
+        <a href="/uses">Uses</a>
+      </nav>
+    </noscript>
+  
+
+
+  
+
+
+  </body>
+</html>

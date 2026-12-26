@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>Running Ethereum validators: A year in review | Siddarth Kumar</title>
+    <meta name="description" content="Uptime, incidents, governance participation, and what I'd do differently with Nimbus and Nethermind." />
+    <meta name="author" content="Siddarth Kumar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d1426" />
+    <link rel="canonical" href="https://siddarthkay.com/blog/ethereum-validators-year-in-review/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://siddarthkay.com/blog/ethereum-validators-year-in-review/" />
+    <meta property="og:title" content="Running Ethereum validators: A year in review | Siddarth Kumar" />
+    <meta property="og:description" content="Uptime, incidents, governance participation, and what I'd do differently with Nimbus and Nethermind." />
+    <meta property="og:image" content="https://siddarthkay.com/og/ethereum-validators-year-in-review.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Running Ethereum validators: A year in review | Siddarth Kumar" />
+    <meta name="twitter:description" content="Uptime, incidents, governance participation, and what I'd do differently with Nimbus and Nethermind." />
+    <meta name="twitter:image" content="https://siddarthkay.com/og/ethereum-validators-year-in-review.png" />
+    <meta name="twitter:site" content="@siddarthkay" />
+
+    <!-- Analytics preconnect -->
+    <link rel="preconnect" href="https://siddarthkay.goatcounter.com" crossorigin />
+
+    <!-- Fonts: preload to avoid render blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" media="print" onload="this.media='all'" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Siddarth Kumar" href="https://siddarthkay.com/feed.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Running Ethereum validators: A year in review",
+      "description": "Uptime, incidents, governance participation, and what I'd do differently with Nimbus and Nethermind.",
+      "datePublished": "2026-01-01",
+      "url": "https://siddarthkay.com/blog/ethereum-validators-year-in-review/",
+      "author": {
+        "@type": "Person",
+        "name": "Siddarth Kumar",
+        "url": "https://siddarthkay.com"
+      }
+    }
+    </script>
+
+    <!-- Analytics -->
+    <script data-goatcounter="https://siddarthkay.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="/assets/index-CGHGJAw7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CYptQKlk.css">
+  </head>
+
+  <body>
+    
+    
+    <div id="root"><div class="paper-grain" aria-hidden="true"></div><div class="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-burnt"></div><header class="fixed top-[3px] left-0 right-0 z-50 border-b bg-midnight transition-colors duration-300 border-transparent"><div class="site-bar max-w-5xl mx-auto px-6 md:px-8 flex items-center justify-between h-12"><a class="font-serif text-parchment text-[0.9375rem] font-medium tracking-tight hover:text-burnt transition-colors duration-200" href="/">Siddarth Kumar</a><nav class="hidden md:flex items-center gap-8"><a href="#about" data-active="false" class="nav-link link-underline">About</a><a href="#experience" data-active="false" class="nav-link link-underline">Experience</a><a href="#projects" data-active="false" class="nav-link link-underline">Projects</a><a data-active="false" class="nav-link link-underline" href="/blog">Writing</a><a data-active="false" class="nav-link link-underline" href="/uses">Uses</a><a href="#contact" data-active="false" class="nav-link link-underline">Contact</a><button type="button" aria-label="Search posts" title="Search (⌘K)" class="flex items-center gap-2 font-mono text-[0.7rem] text-parchment/60 hover:text-parchment border border-parchment/15 hover:border-parchment/40 px-2 py-1 rounded-sm transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3 w-3"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><kbd class="text-[0.6rem] opacity-70">⌘K</kbd></button></nav><div class="md:hidden flex items-center gap-3"><button type="button" aria-label="Search posts" class="p-1.5 text-parchment/80 hover:text-burnt transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-4 w-4"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button><button aria-label="Toggle menu" class="flex flex-col gap-[5px] p-1"><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span></button></div></div></header><main class="min-h-screen pt-24 pb-32 px-6 md:px-8"><div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-parchment/95 backdrop-blur-sm border-t border-navy/[0.07] px-6 py-3"><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button><span class="font-mono text-slate/40 tracking-wider text-[0.7rem]">3</span></div></div><div class="post-shell"><aside class="post-rail"><nav aria-label="On this page" class="post-toc"><p class="label-mono text-slate">On this page</p><ul><li><a href="#the-setup">The setup</a></li><li><a href="#uptime-and-incidents">Uptime and incidents</a></li><li><a href="#rocket-pool-odao-governance">Rocket Pool ODAO governance</a></li><li><a href="#what-i-d-do-differently">What I'd do differently</a></li></ul></nav><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button><span class="font-mono text-slate/40 tracking-wider text-[0.7rem]">3</span></div></aside><article class="min-w-0"><div class="mb-14" style="opacity: 1; transform: none;"><a class="font-mono text-xs uppercase tracking-widest text-slate hover:text-burnt transition-colors" href="/blog">← All posts</a></div><div style="opacity: 1; transform: none;"><div class="post-meta flex items-center gap-4 mb-6"><span class="label-mono text-burnt">January 2026</span><span class="label-mono text-slate/40">·</span><span class="label-mono text-slate">11 min read</span><span class="label-mono text-slate/40">·</span><span class="font-mono text-[0.6rem] tracking-wider text-slate/30">4 views</span></div><h1 class="font-serif text-navy text-3xl md:text-4xl lg:text-[2.6em] font-medium leading-tight lg:leading-[1.12] mb-6 text-balance">Running Ethereum validators: A year in review</h1><p class="font-serif italic text-slate text-[1.15em] leading-relaxed mb-8 max-w-[32em]">Uptime, incidents, governance participation, and what I'd do differently with Nimbus and Nethermind.</p><div class="post-meta flex flex-wrap gap-3 mb-10"><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Ethereum</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Validators</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Nimbus</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Nethermind</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Rocket Pool</span></div><div class="rule-fade mb-12"></div></div><div class="prose-blog" style="opacity: 1;"><p>I've been running Ethereum validators for a little over two years now, split between Lido's distributed validator network and my own Rocket Pool minipool. 2025 was the first full calendar year where I had stable infrastructure and could actually reflect on what running validators at this level looks like over time.</p>
+<h2 id="the-setup" class="group"><a href="#the-setup" class="no-underline hover:no-underline">The setup<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>My consensus layer is Nimbus. I chose it early on because the team is small and focused, the memory footprint is low, and it's written in Nim, which I find easier to audit than Go or Rust. My execution layer is Nethermind, running on dedicated Hetzner bare metal in Finland. I run my own MEV-Boost relay selection, currently pointing at Flashbots and Agnostic.</p>
+<p>The hardware is a single AX52 with 64 GB RAM and two NVMe SSDs in a software RAID. Overkill for a single validator, appropriately sized for a small operator running multiple.</p>
+<h2 id="uptime-and-incidents" class="group"><a href="#uptime-and-incidents" class="no-underline hover:no-underline">Uptime and incidents<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>Over 2025, I maintained 99.4% attestation effectiveness. The two meaningful downtime events were both self-inflicted:</p>
+<p><strong>February:</strong> I updated Nethermind without reading the changelog carefully. The new version introduced a breaking change in how the Engine API handled certain edge cases during Dencun-related blob processing. Consensus dropped to zero for about 40 minutes before I caught it in monitoring. Lesson: read the full release notes, not just the headline features.</p>
+<p><strong>August:</strong> A routine Hetzner maintenance window ran over. I had set up automatic restart but not automatic re-peering. Nimbus came back up but didn't reconnect to peers quickly enough, resulting in missed attestations for about two epochs. The fix was a small script that checks peer count after restart and alerts if it's below threshold after 10 minutes.</p>
+<h2 id="rocket-pool-odao-governance" class="group"><a href="#rocket-pool-odao-governance" class="no-underline hover:no-underline">Rocket Pool ODAO governance<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>Being a Rocket Pool ODAO member means participating in on-chain votes for protocol upgrades and oracle submissions. In 2025 that meant voting on the Saturn upgrade and several smaller parameter changes. The tooling has improved significantly but it still requires more manual attention than it should. I'd like to see better notifications for upcoming votes.</p>
+<h2 id="what-i-d-do-differently" class="group"><a href="#what-i-d-do-differently" class="no-underline hover:no-underline">What I'd do differently<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>Run two consensus clients in checkpoint sync mode, fail over automatically. The single-client setup is fine for attestations but adds operational stress during upgrades. A standby Teku or Lighthouse node that can take over within a few minutes would have prevented both incidents above.</p>
+<p>I'd also invest earlier in proper monitoring. I started with basic Prometheus/Grafana but it took until mid-year to get alerting tuned correctly. Too many false positives early on means you start ignoring alerts, which is worse than no alerting at all.</p></div><div class="rule-fade mt-16 mb-10"></div><div id="support" class="scroll-mt-24 "><p class="label-mono text-slate mb-4"><a href="#support" class="no-underline hover:no-underline hover:text-burnt transition-colors">Support</a> · Optional and appreciated</p><div class="flex flex-wrap gap-3"><a href="https://github.com/sponsors/siddarthkay" target="_blank" rel="noopener noreferrer" class="hidden group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-4 h-4 text-burnt transition-transform duration-200 group-hover:scale-110"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>Sponsor on GitHub</span></a><a href="https://buymeacoffee.com/siddarthkay" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-beer w-4 h-4 text-burnt transition-transform duration-200 group-hover:rotate-[-12deg]"><path d="M17 11h1a3 3 0 0 1 0 6h-1"></path><path d="M9 12v6"></path><path d="M13 12v6"></path><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"></path><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path></svg><span>Buy me a beer</span></a></div><p class="font-sans text-slate/70 text-sm leading-relaxed mt-3 max-w-[56ch]">If something I've built or written saved you time, you can keep the lights on.</p></div><div><div class="rule-fade mt-12 mb-10"></div><h2 class="label-mono text-slate mb-6">Comments</h2><div id="graphcomment"></div></div><div class="rule-fade mt-12 mb-12"></div><div class="flex flex-col sm:flex-row justify-between gap-6"><a class="group flex flex-col gap-1 max-w-xs" href="/blog/migrating-android-ci-qt-69"><span class="label-mono text-slate group-hover:text-burnt transition-colors">← Previous</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">Migrating Android CI to Qt 6.9 with self-controlled Docker images</span></a><a class="group flex flex-col gap-1 max-w-xs text-right sm:items-end" href="/blog/left-third-party-docker-behind"><span class="label-mono text-slate group-hover:text-burnt transition-colors">Next →</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">Why I left third-party Docker images behind</span></a></div></article></div></main><footer class="bg-midnight border-t border-parchment/[0.08] px-6 md:px-8"><div class="site-bar max-w-5xl mx-auto py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="relative flex h-2 w-2"><span class="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-burnt opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-burnt"></span></span><span class="font-mono text-[0.6875rem] text-parchment/40 uppercase tracking-widest">Busy · Requests considered</span></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5"><p class="font-sans text-parchment/40 text-sm">© 2026 Siddarth Kumar</p><span class="hidden sm:inline text-parchment/15 text-sm">·</span><p class="font-serif italic text-parchment/30 text-sm">Mindset is everything.</p></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"><span class="font-mono text-[0.6rem] text-parchment/30 tracking-wider">1 406 total views</span><a href="https://github.com/siddarthkay/siddarthkay.com/actions/runs/51938487176" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.6rem] text-parchment/30 hover:text-burnt transition-colors duration-200 tracking-wider">a7a2a63 · deployed just now</a></div></div></footer></div>
+    <noscript>
+      <h1>Siddarth Kumar - Infrastructure Engineer & DevOps</h1>
+      <p>I build and maintain the infrastructure behind decentralized software: CI/CD pipelines, multi-platform build systems, and Ethereum validator nodes. Currently at IFT.</p>
+      <nav>
+        <a href="/blog">Blog</a> |
+        <a href="/uses">Uses</a>
+      </nav>
+    </noscript>
+  
+
+
+  
+
+
+  </body>
+</html>

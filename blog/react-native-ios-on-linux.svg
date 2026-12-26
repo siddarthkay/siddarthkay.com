@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 900 800" preserveAspectRatio="xMidYMid meet" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1a2744"/>
+    </marker>
+  </defs>
+  <rect width="900" height="820" fill="#f5f2ed"/>
+  <text x="450" y="50" font-family="'Newsreader', Georgia, serif" font-size="28" font-style="italic" fill="#1a2744" text-anchor="middle">An iOS build without a Mac in the job</text>
+  <line x1="345" y1="66" x2="555" y2="66" stroke="#d4702a" stroke-width="1.5"/>
+  <text x="450" y="90" font-size="12" fill="#6b7280" text-anchor="middle" letter-spacing="2.5">REACT NATIVE · XTOOL · UBUNTU 24.04</text>
+  <text x="200" y="126" font-size="12" fill="#d4702a" letter-spacing="2">STAGE 01 · GENERATE</text>
+  <rect x="200" y="136" width="500" height="110" fill="none" stroke="#1a2744" stroke-width="1.5"/>
+  <text x="220" y="166" font-size="16" fill="#1a2744" font-weight="600">npx react-native spm</text>
+  <text x="220" y="194" font-size="13" fill="#1a2744" opacity="0.85">headers, codegen and autolinking as Swift packages</text>
+  <text x="220" y="216" font-size="13" fill="#1a2744" opacity="0.85">prebuilt React, Hermes and dependency frameworks</text>
+  <line x1="450" y1="246" x2="450" y2="298" stroke="#1a2744" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="464" y="273" font-size="11" fill="#6b7280">Package.swift</text>
+  <text x="200" y="294" font-size="12" fill="#d4702a" letter-spacing="2">STAGE 02 · BUNDLE</text>
+  <rect x="200" y="304" width="500" height="88" fill="none" stroke="#1a2744" stroke-width="1.5"/>
+  <text x="220" y="334" font-size="16" fill="#1a2744" font-weight="600">npx react-native bundle</text>
+  <text x="220" y="362" font-size="13" fill="#1a2744" opacity="0.85">runs from the prebuild: key, writes main.jsbundle</text>
+  <line x1="450" y1="392" x2="450" y2="444" stroke="#1a2744" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="464" y="419" font-size="11" fill="#6b7280">xtool dev build</text>
+  <text x="200" y="440" font-size="12" fill="#d4702a" letter-spacing="2">STAGE 03 · COMPILE</text>
+  <rect x="200" y="450" width="500" height="132" fill="none" stroke="#d4702a" stroke-width="2"/>
+  <text x="220" y="480" font-size="16" fill="#1a2744" font-weight="600">SwiftPM + clang + lld</text>
+  <text x="220" y="508" font-size="13" fill="#1a2744" opacity="0.85">compiled against the iOS SDK taken from Xcode</text>
+  <text x="220" y="530" font-size="13" fill="#1a2744" opacity="0.85">frameworks: key links and embeds the prebuilt</text>
+  <text x="220" y="552" font-size="13" fill="#1a2744" opacity="0.85">React Native runtime</text>
+  <line x1="450" y1="582" x2="450" y2="634" stroke="#1a2744" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="464" y="609" font-size="11" fill="#6b7280">Mach-O arm64</text>
+  <text x="200" y="630" font-size="12" fill="#d4702a" letter-spacing="2">STAGE 04 · SIGN</text>
+  <rect x="200" y="640" width="500" height="110" fill="#1a2744" stroke="#1a2744" stroke-width="1.5"/>
+  <text x="220" y="670" font-size="16" fill="#f5f2ed" font-weight="600">XtoolRN.ipa</text>
+  <text x="220" y="698" font-size="13" fill="#f5f2ed" opacity="0.85">App Store Connect API key, development profile</text>
+  <text x="220" y="720" font-size="13" fill="#f5f2ed" opacity="0.85">10m18s for the job, 51s for this app</text>
+</svg>

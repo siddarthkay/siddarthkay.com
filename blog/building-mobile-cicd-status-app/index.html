@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>Building mobile CI/CD for a crypto app from scratch | Siddarth Kumar</title>
+    <meta name="description" content="85 PRs, 7 months, and a pipeline that ships to Google Play, TestFlight, and F-Droid. With a Qt/QML app compiled through Nim, Go, and C." />
+    <meta name="author" content="Siddarth Kumar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d1426" />
+    <link rel="canonical" href="https://siddarthkay.com/blog/building-mobile-cicd-status-app/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://siddarthkay.com/blog/building-mobile-cicd-status-app/" />
+    <meta property="og:title" content="Building mobile CI/CD for a crypto app from scratch | Siddarth Kumar" />
+    <meta property="og:description" content="85 PRs, 7 months, and a pipeline that ships to Google Play, TestFlight, and F-Droid. With a Qt/QML app compiled through Nim, Go, and C." />
+    <meta property="og:image" content="https://siddarthkay.com/og/building-mobile-cicd-status-app.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Building mobile CI/CD for a crypto app from scratch | Siddarth Kumar" />
+    <meta name="twitter:description" content="85 PRs, 7 months, and a pipeline that ships to Google Play, TestFlight, and F-Droid. With a Qt/QML app compiled through Nim, Go, and C." />
+    <meta name="twitter:image" content="https://siddarthkay.com/og/building-mobile-cicd-status-app.png" />
+    <meta name="twitter:site" content="@siddarthkay" />
+
+    <!-- Analytics preconnect -->
+    <link rel="preconnect" href="https://siddarthkay.goatcounter.com" crossorigin />
+
+    <!-- Fonts: preload to avoid render blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" media="print" onload="this.media='all'" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Siddarth Kumar" href="https://siddarthkay.com/feed.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Building mobile CI/CD for a crypto app from scratch",
+      "description": "85 PRs, 7 months, and a pipeline that ships to Google Play, TestFlight, and F-Droid. With a Qt/QML app compiled through Nim, Go, and C.",
+      "datePublished": "2026-03-01",
+      "url": "https://siddarthkay.com/blog/building-mobile-cicd-status-app/",
+      "author": {
+        "@type": "Person",
+        "name": "Siddarth Kumar",
+        "url": "https://siddarthkay.com"
+      }
+    }
+    </script>
+
+    <!-- Analytics -->
+    <script data-goatcounter="https://siddarthkay.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="/assets/index-CGHGJAw7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CYptQKlk.css">
+  </head>
+
+  <body>
+    
+    
+    <div id="root"><div class="paper-grain" aria-hidden="true"></div><div class="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-burnt"></div><header class="fixed top-[3px] left-0 right-0 z-50 border-b bg-midnight transition-colors duration-300 border-transparent"><div class="site-bar max-w-5xl mx-auto px-6 md:px-8 flex items-center justify-between h-12"><a class="font-serif text-parchment text-[0.9375rem] font-medium tracking-tight hover:text-burnt transition-colors duration-200" href="/">Siddarth Kumar</a><nav class="hidden md:flex items-center gap-8"><a href="#about" data-active="false" class="nav-link link-underline">About</a><a href="#experience" data-active="false" class="nav-link link-underline">Experience</a><a href="#projects" data-active="false" class="nav-link link-underline">Projects</a><a data-active="false" class="nav-link link-underline" href="/blog">Writing</a><a data-active="false" class="nav-link link-underline" href="/uses">Uses</a><a href="#contact" data-active="false" class="nav-link link-underline">Contact</a><button type="button" aria-label="Search posts" title="Search (⌘K)" class="flex items-center gap-2 font-mono text-[0.7rem] text-parchment/60 hover:text-parchment border border-parchment/15 hover:border-parchment/40 px-2 py-1 rounded-sm transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3 w-3"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><kbd class="text-[0.6rem] opacity-70">⌘K</kbd></button></nav><div class="md:hidden flex items-center gap-3"><button type="button" aria-label="Search posts" class="p-1.5 text-parchment/80 hover:text-burnt transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-4 w-4"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button><button aria-label="Toggle menu" class="flex flex-col gap-[5px] p-1"><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span></button></div></div></header><main class="min-h-screen pt-24 pb-32 px-6 md:px-8"><div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-parchment/95 backdrop-blur-sm border-t border-navy/[0.07] px-6 py-3"><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button><span class="font-mono text-slate/40 tracking-wider text-[0.7rem]">3</span></div></div><div class="post-shell"><aside class="post-rail"><nav aria-label="On this page" class="post-toc"><p class="label-mono text-slate">On this page</p><ul><li><a href="#starting-point">Starting point</a></li><li><a href="#the-android-docker-image">The Android Docker image</a></li><li><a href="#signing-android-builds">Signing Android builds</a></li><li><a href="#the-ios-pipeline">The iOS pipeline</a></li><li><a href="#christmas-day-debugging">Christmas Day debugging</a></li><li><a href="#separate-pr-bundles-for-ios">Separate PR bundles for iOS</a></li><li><a href="#dirty-ci-hosts">Dirty CI hosts</a></li><li><a href="#f-droid-building-everything-from-source">F-Droid: building everything from source</a></li><li><a href="#credential-management">Credential management</a></li><li><a href="#qml-linting">QML linting</a></li><li><a href="#the-nim-version-debate">The Nim version debate</a></li><li><a href="#what-the-pipeline-looks-like-now">What the pipeline looks like now</a></li><li><a href="#what-i-d-do-differently">What I'd do differently</a></li></ul></nav><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button><span class="font-mono text-slate/40 tracking-wider text-[0.7rem]">3</span></div></aside><article class="min-w-0"><div class="mb-14" style="opacity: 1; transform: none;"><a class="font-mono text-xs uppercase tracking-widest text-slate hover:text-burnt transition-colors" href="/blog">← All posts</a></div><div style="opacity: 1; transform: none;"><div class="post-meta flex items-center gap-4 mb-6"><span class="label-mono text-burnt">March 2026</span><span class="label-mono text-slate/40">·</span><span class="label-mono text-slate">16 min read</span><span class="label-mono text-slate/40">·</span><span class="font-mono text-[0.6rem] tracking-wider text-slate/30">36 views</span></div><h1 class="font-serif text-navy text-3xl md:text-4xl lg:text-[2.6em] font-medium leading-tight lg:leading-[1.12] mb-6 text-balance">Building mobile CI/CD for a crypto app from scratch</h1><p class="font-serif italic text-slate text-[1.15em] leading-relaxed mb-8 max-w-[32em]">85 PRs, 7 months, and a pipeline that ships to Google Play, TestFlight, and F-Droid. With a Qt/QML app compiled through Nim, Go, and C.</p><div class="post-meta flex flex-wrap gap-3 mb-10"><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">CI/CD</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Jenkins</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Docker</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">iOS</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Android</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">F-Droid</span></div><div class="rule-fade mb-12"></div></div><div class="prose-blog" style="opacity: 1;"><p>Status had a desktop CI pipeline that worked. Then we needed to ship mobile. Android on the Play Store, Android on F-Droid, iOS on TestFlight. From scratch, on Jenkins, with custom Docker images, in a codebase that compiles QML through Nim through Go through C. This is how that went.</p>
+<h2 id="starting-point" class="group"><a href="#starting-point" class="no-underline hover:no-underline">Starting point<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>The app is a Qt/QML desktop application with a Go backend (<code>status-go</code>) and Nim bindings. The existing CI built Linux, macOS, and Windows artifacts on Jenkins. Mobile was a new target, which meant new build environments, new signing workflows, new distribution channels, and a lot of new ways for things to break.</p>
+<p>I started in mid-2025 and the pipeline was fully operational by early 2026. About 85 PRs in <code>status-app</code>, 20+ in <code>status-jenkins-lib</code>, and several in <code>status-go</code> to fix mobile-specific build issues.</p>
+<h2 id="the-android-docker-image" class="group"><a href="#the-android-docker-image" class="no-underline hover:no-underline">The Android Docker image<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>The first real milestone was <a href="https://github.com/status-im/status-app/pull/18597">PR #18597</a>: a Jenkins pipeline and Docker image for Android builds. The Dockerfile is a multi-stage build on Ubuntu 22.04 with Qt 6.9.0, the Android SDK/NDK, Go, and Nim. Everything pinned to exact versions.</p>
+<p>The tricky part was Qt. Initially I was <a href="https://github.com/status-im/status-app/pull/18597">building Qt from source</a> inside Docker, which took ages. Later I <a href="https://github.com/status-im/status-app/pull/19746">switched to aqtinstall</a>, which downloads prebuilt Qt binaries and cut the image build time significantly. I also trimmed the Qt module list to only what we actually use, which saved more space.</p>
+<p>Before this could work, I had to <a href="https://github.com/status-im/status-app/pull/18375">fix a Go 1.23 linking error</a> in status-go's Android build. The <code>anet</code> package was failing with a <code>checklinkname</code> error, requiring a new ldflag. On iOS, I had to switch to Xcode's clang for compiling status-go because the default compiler wasn't producing valid ARM binaries.</p>
+<h2 id="signing-android-builds" class="group"><a href="#signing-android-builds" class="no-underline hover:no-underline">Signing Android builds<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>Getting an unsigned APK building in CI was one thing. Getting a signed one accepted by Google Play was another (<a href="https://github.com/status-im/status-app/pull/18992">PR #18992</a>).</p>
+<p>The first surprise: <code>androiddeployqt --sign</code> silently produces invalid AAB files. The APK it generates is fine, but the AAB needs a separate <code>jarsigner</code> step. I only discovered this when Google Play Console rejected the upload with a generic signing error. The <a href="https://github.com/status-im/status-app/pull/19155">fix</a> added jarsigner as a post-processing step and also fixed OpenSSL library locations that were wrong on the build image.</p>
+<p>I also had to auto-generate <code>versionCode</code> based on minutes since epoch, because Google Play requires a monotonically increasing integer and we didn't want to manage it manually.</p>
+<p>Later, I <a href="https://github.com/status-im/status-app/pull/19614">separated bundle IDs for PR vs release builds</a> using Gradle build flavors. PR builds get <code>app.status.mobile.pr</code> so testers can have both installed simultaneously without conflicts.</p>
+<h2 id="the-ios-pipeline" class="group"><a href="#the-ios-pipeline" class="no-underline hover:no-underline">The iOS pipeline<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>iOS signing is its own universe. I <a href="https://github.com/status-im/status-app/pull/18886">initialized the pipeline</a> with a new Jenkinsfile and then <a href="https://github.com/status-im/status-app/pull/18993">added signing and TestFlight upload</a> in a separate PR.</p>
+<p>For TestFlight, I generate a short-lived Apple JWT with <code>iat</code> and <code>exp</code> timestamps, then upload using <code>altool</code>. I had previous experience with Fastlane at status-mobile and initially avoided it here, preferring bash scripts I could fully control. Over time I <a href="https://github.com/status-im/status-app/pull/19505">adopted Fastlane for specific tasks</a> like code signing with <code>match</code> and TestFlight uploads, while keeping the build orchestration in shell scripts.</p>
+<h2 id="christmas-day-debugging" class="group"><a href="#christmas-day-debugging" class="no-underline hover:no-underline">Christmas Day debugging<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>On December 25th, <a href="https://github.com/status-im/status-app/pull/19640">TestFlight uploads broke</a>. The IPA path needed to be absolute when passed to Fastlane's upload action. A one-line fix, but it required deploying on Christmas.</p>
+<p>The next day, December 26th, Apple started <a href="https://github.com/status-im/status-app/pull/19645">rejecting our uploads</a> because of NFC entitlements. SDK 18.2 introduced new requirements around <code>NFCReaderUsageDescription</code> and <code>ITSAppUsesNonExemptEncryption</code> that hadn't been enforced before. Another same-day fix.</p>
+<p>This is the reality of mobile CI: the platform vendors change the rules, and you find out when your pipeline turns red.</p>
+<h2 id="separate-pr-bundles-for-ios" class="group"><a href="#separate-pr-bundles-for-ios" class="no-underline hover:no-underline">Separate PR bundles for iOS<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>This was the most debated change (<a href="https://github.com/status-im/status-app/pull/19505">PR #19505</a>). PR builds need a different bundle ID (<code>app.status.mobile.pr</code>) so testers can install them alongside the production app. On iOS, this means separate provisioning profiles, separate code signing identities, and a way to distribute builds outside TestFlight (we used DIAWI).</p>
+<p>I introduced a Nix flake for Ruby and Fastlane dependencies to keep the build reproducible. A reviewer questioned this approach, but the alternative was relying on whatever Ruby version happened to be on the CI host, which is exactly the kind of drift that causes "works on my machine" failures.</p>
+<p>828 additions, 463 deletions, 34 files changed, and multiple rounds of review discussion about where scripts should live and how much to lean on Fastlane vs custom bash.</p>
+<h2 id="dirty-ci-hosts" class="group"><a href="#dirty-ci-hosts" class="no-underline hover:no-underline">Dirty CI hosts<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>One of the more frustrating issues was <a href="https://github.com/status-im/status-app/pull/18795">stale state on Jenkins hosts</a>. The workspace would accumulate leftover files from previous builds, and submodule checkouts would fail with errors in the <code>boringssl</code> vendor tree inside OpenSSL. The fix was adding explicit cleanup and submodule checkout stages at the beginning of every pipeline run.</p>
+<p>Not glamorous work, but without it, about 1 in 10 builds would fail for reasons unrelated to the code being built.</p>
+<h2 id="f-droid-building-everything-from-source" class="group"><a href="#f-droid-building-everything-from-source" class="no-underline hover:no-underline">F-Droid: building everything from source<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>F-Droid is the open-source Android app store, and their requirements are strict: no prebuilt binaries, everything compiled from source, no Google Play services. This meant a completely <a href="https://github.com/status-im/status-app/pull/19823">separate build pipeline</a>.</p>
+<p>The F-Droid Dockerfile uses Docker-in-Docker because <code>fdroidserver</code> expects to run builds inside its own container. Inside that container, I build:</p>
+<ul>
+<li>Qt from source (<code>fdroid/build-qt.sh</code>)</li>
+<li>OpenSSL from source (<code>fdroid/build-openssl.sh</code>)</li>
+<li>The app itself (<code>fdroid/build-app.sh</code>)</li>
+</ul>
+<p>There's also a <code>cleanup-binaries.sh</code> script that removes any prebuilt <code>.so</code> files that the F-Droid scanner would flag. And a separate signing script because F-Droid uses its own keystore format.</p>
+<p>I added an <code>apk-fdroid</code> Makefile target that builds an unsigned APK without Google Play services, which is what the F-Droid build server expects. The <a href="https://github.com/status-im/status-app/pull/20201">final PR</a> to add F-Droid to the nightly release job was just 6 lines. All the complexity was in the 637 lines that came before it.</p>
+<h2 id="credential-management" class="group"><a href="#credential-management" class="no-underline hover:no-underline">Credential management<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>As the number of platforms grew, so did the credential sprawl. Android needs a keystore and signing key. iOS needs provisioning profiles, a signing certificate, and App Store Connect API keys. Both need API proxy tokens, Mixpanel tokens, Sentry DSNs.</p>
+<p>I went through several iterations in <code>status-jenkins-lib</code>:</p>
+<ul>
+<li><a href="https://github.com/status-im/status-jenkins-lib/pull/120">Consolidated credentials with higher-order functions</a> to reduce duplication</li>
+<li><a href="https://github.com/status-im/status-jenkins-lib/pull/122">Added Android signing credentials</a></li>
+<li><a href="https://github.com/status-im/status-jenkins-lib/pull/123">Added iOS signing credentials</a></li>
+<li><a href="https://github.com/status-im/status-jenkins-lib/pull/126">Separated PR and release credentials</a> for Android</li>
+<li>Finally <a href="https://github.com/status-im/status-jenkins-lib/pull/132">unified everything</a> into a single credential management system</li>
+</ul>
+<p>The pattern that worked: a function that takes platform-specific credentials and wraps them with common ones. Each platform calls the same function with its own extras, so adding a new secret to all platforms is a one-line change.</p>
+<h2 id="qml-linting" class="group"><a href="#qml-linting" class="no-underline hover:no-underline">QML linting<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>After being <a href="https://github.com/status-im/status-app/pull/19786">bitten too many times</a> by invalid QML crashing the mobile app at runtime, I added <code>qmllint</code> to CI. QML is not compiled, it's interpreted at runtime, which means syntax errors and type mismatches only show up when you navigate to that screen. Running qmllint in CI catches these before they reach a device.</p>
+<h2 id="the-nim-version-debate" class="group"><a href="#the-nim-version-debate" class="no-underline hover:no-underline">The Nim version debate<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>In the <a href="https://github.com/status-im/status-app/pull/18992">signed Android PR</a>, reviewers debated whether to use <code>USE_SYSTEM_NIM=1</code> (Nim installed directly in Docker) or go through nimbus-build-system (which builds Nim from source). I chose system Nim because it saved 5 minutes per build. The trade-off is manual version pinning in the Dockerfile, but since we control the Docker image, that's acceptable.</p>
+<h2 id="what-the-pipeline-looks-like-now" class="group"><a href="#what-the-pipeline-looks-like-now" class="no-underline hover:no-underline">What the pipeline looks like now<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p><img src="/blog/status-app-ci-pipeline.svg" alt="Status app CI pipeline: Jenkins triggers fan out to PR and release lanes, producing signed artifacts for six platforms and distributing to DIAWI, Google Play, TestFlight, and F-Droid"></p>
+<p>Every PR triggers:</p>
+<ul>
+<li><strong>Linux</strong> AppImage build</li>
+<li><strong>Android</strong> signed APK (PR bundle ID, uploaded to DIAWI)</li>
+<li><strong>iOS</strong> signed IPA (PR bundle ID, uploaded to DIAWI)</li>
+</ul>
+<p>Every nightly/release triggers:</p>
+<ul>
+<li>All of the above, plus</li>
+<li><strong>Android</strong> signed AAB (production bundle ID, uploaded to Google Play internal track)</li>
+<li><strong>iOS</strong> signed IPA (production bundle ID, uploaded to TestFlight)</li>
+<li><strong>F-Droid</strong> unsigned APK (built from source, uploaded to F-Droid repo)</li>
+<li><strong>macOS</strong> DMG</li>
+<li><strong>Windows</strong> installer</li>
+</ul>
+<p>The entire thing runs on Jenkins with custom Docker images for Android and F-Droid, macOS bare metal hosts for iOS, and a shared Jenkins library for credential management.</p>
+<h2 id="what-i-d-do-differently" class="group"><a href="#what-i-d-do-differently" class="no-underline hover:no-underline">What I'd do differently<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>Start with Fastlane earlier for iOS signing. I spent weeks writing custom bash scripts that Fastlane handles out of the box. The control was nice but not worth the maintenance cost.</p>
+<p>Build the credential management system before the second platform, not after the fourth. Retrofitting credential functions across existing pipelines is tedious and error-prone.</p>
+<p>And test TestFlight uploads on a holiday before you have to fix them on one.</p></div><div class="rule-fade mt-16 mb-10"></div><div id="support" class="scroll-mt-24 "><p class="label-mono text-slate mb-4"><a href="#support" class="no-underline hover:no-underline hover:text-burnt transition-colors">Support</a> · Optional and appreciated</p><div class="flex flex-wrap gap-3"><a href="https://github.com/sponsors/siddarthkay" target="_blank" rel="noopener noreferrer" class="hidden group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-4 h-4 text-burnt transition-transform duration-200 group-hover:scale-110"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>Sponsor on GitHub</span></a><a href="https://buymeacoffee.com/siddarthkay" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-beer w-4 h-4 text-burnt transition-transform duration-200 group-hover:rotate-[-12deg]"><path d="M17 11h1a3 3 0 0 1 0 6h-1"></path><path d="M9 12v6"></path><path d="M13 12v6"></path><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"></path><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path></svg><span>Buy me a beer</span></a></div><p class="font-sans text-slate/70 text-sm leading-relaxed mt-3 max-w-[56ch]">If something I've built or written saved you time, you can keep the lights on.</p></div><div><div class="rule-fade mt-12 mb-10"></div><h2 class="label-mono text-slate mb-6">Comments</h2><div id="graphcomment"></div></div><div class="rule-fade mt-12 mb-12"></div><div class="flex flex-col sm:flex-row justify-between gap-6"><a class="group flex flex-col gap-1 max-w-xs" href="/blog/react-native-nim"><span class="label-mono text-slate group-hover:text-burnt transition-colors">← Previous</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">Bridging Nim and React Native via JSI</span></a><a class="group flex flex-col gap-1 max-w-xs text-right sm:items-end" href="/blog/og-image-memory-leak-nextjs"><span class="label-mono text-slate group-hover:text-burnt transition-colors">Next →</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">A single config line was leaking 1.8GB in our Next.js app</span></a></div></article></div></main><footer class="bg-midnight border-t border-parchment/[0.08] px-6 md:px-8"><div class="site-bar max-w-5xl mx-auto py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="relative flex h-2 w-2"><span class="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-burnt opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-burnt"></span></span><span class="font-mono text-[0.6875rem] text-parchment/40 uppercase tracking-widest">Busy · Requests considered</span></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5"><p class="font-sans text-parchment/40 text-sm">© 2026 Siddarth Kumar</p><span class="hidden sm:inline text-parchment/15 text-sm">·</span><p class="font-serif italic text-parchment/30 text-sm">Mindset is everything.</p></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"><span class="font-mono text-[0.6rem] text-parchment/30 tracking-wider">1 406 total views</span><a href="https://github.com/siddarthkay/siddarthkay.com/actions/runs/51938487176" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.6rem] text-parchment/30 hover:text-burnt transition-colors duration-200 tracking-wider">a7a2a63 · deployed just now</a></div></div></footer></div>
+    <noscript>
+      <h1>Siddarth Kumar - Infrastructure Engineer & DevOps</h1>
+      <p>I build and maintain the infrastructure behind decentralized software: CI/CD pipelines, multi-platform build systems, and Ethereum validator nodes. Currently at IFT.</p>
+      <nav>
+        <a href="/blog">Blog</a> |
+        <a href="/uses">Uses</a>
+      </nav>
+    </noscript>
+  
+
+
+  
+
+
+  </body>
+</html>

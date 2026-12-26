@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>My CI upgraded Xcode and iOS 27 stopped launching my app | Siddarth Kumar</title>
+    <meta name="description" content="Apps built with the iOS 27 SDK crash at launch unless they adopt UIScene. The fix for React Native and Expo, and how the upgrade got past me." />
+    <meta name="author" content="Siddarth Kumar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d1426" />
+    <link rel="canonical" href="https://siddarthkay.com/blog/ios-27-uiscene-launch-crash/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://siddarthkay.com/blog/ios-27-uiscene-launch-crash/" />
+    <meta property="og:title" content="My CI upgraded Xcode and iOS 27 stopped launching my app | Siddarth Kumar" />
+    <meta property="og:description" content="Apps built with the iOS 27 SDK crash at launch unless they adopt UIScene. The fix for React Native and Expo, and how the upgrade got past me." />
+    <meta property="og:image" content="https://siddarthkay.com/og/ios-27-uiscene-launch-crash.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="My CI upgraded Xcode and iOS 27 stopped launching my app | Siddarth Kumar" />
+    <meta name="twitter:description" content="Apps built with the iOS 27 SDK crash at launch unless they adopt UIScene. The fix for React Native and Expo, and how the upgrade got past me." />
+    <meta name="twitter:image" content="https://siddarthkay.com/og/ios-27-uiscene-launch-crash.png" />
+    <meta name="twitter:site" content="@siddarthkay" />
+
+    <!-- Analytics preconnect -->
+    <link rel="preconnect" href="https://siddarthkay.goatcounter.com" crossorigin />
+
+    <!-- Fonts: preload to avoid render blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" media="print" onload="this.media='all'" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Siddarth Kumar" href="https://siddarthkay.com/feed.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "My CI upgraded Xcode and iOS 27 stopped launching my app",
+      "description": "Apps built with the iOS 27 SDK crash at launch unless they adopt UIScene. The fix for React Native and Expo, and how the upgrade got past me.",
+      "datePublished": "2026-09-01",
+      "url": "https://siddarthkay.com/blog/ios-27-uiscene-launch-crash/",
+      "author": {
+        "@type": "Person",
+        "name": "Siddarth Kumar",
+        "url": "https://siddarthkay.com"
+      }
+    }
+    </script>
+
+    <!-- Analytics -->
+    <script data-goatcounter="https://siddarthkay.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="/assets/index-CGHGJAw7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CYptQKlk.css">
+  </head>
+
+  <body>
+    
+    
+    <div id="root"><div class="paper-grain" aria-hidden="true"></div><div class="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-burnt"></div><header class="fixed top-[3px] left-0 right-0 z-50 border-b bg-midnight transition-colors duration-300 border-transparent"><div class="site-bar max-w-5xl mx-auto px-6 md:px-8 flex items-center justify-between h-12"><a class="font-serif text-parchment text-[0.9375rem] font-medium tracking-tight hover:text-burnt transition-colors duration-200" href="/">Siddarth Kumar</a><nav class="hidden md:flex items-center gap-8"><a href="#about" data-active="false" class="nav-link link-underline">About</a><a href="#experience" data-active="false" class="nav-link link-underline">Experience</a><a href="#projects" data-active="false" class="nav-link link-underline">Projects</a><a data-active="false" class="nav-link link-underline" href="/blog">Writing</a><a data-active="false" class="nav-link link-underline" href="/uses">Uses</a><a href="#contact" data-active="false" class="nav-link link-underline">Contact</a><button type="button" aria-label="Search posts" title="Search (⌘K)" class="flex items-center gap-2 font-mono text-[0.7rem] text-parchment/60 hover:text-parchment border border-parchment/15 hover:border-parchment/40 px-2 py-1 rounded-sm transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3 w-3"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><kbd class="text-[0.6rem] opacity-70">⌘K</kbd></button></nav><div class="md:hidden flex items-center gap-3"><button type="button" aria-label="Search posts" class="p-1.5 text-parchment/80 hover:text-burnt transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-4 w-4"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button><button aria-label="Toggle menu" class="flex flex-col gap-[5px] p-1"><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span></button></div></div></header><main class="min-h-screen pt-24 pb-32 px-6 md:px-8"><div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-parchment/95 backdrop-blur-sm border-t border-navy/[0.07] px-6 py-3"><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button></div></div><div class="post-shell"><aside class="post-rail"><nav aria-label="On this page" class="post-toc"><p class="label-mono text-slate">On this page</p><ul><li><a href="#how-to-fix-it">How to fix it</a></li><li><a href="#why-the-old-version-still-worked">Why the old version still worked</a></li><li><a href="#how-i-upgraded-xcode-without-noticing">How I upgraded Xcode without noticing</a></li><li><a href="#the-manual-fix">The manual fix</a></li><li><a href="#check-these-too">Check these too</a></li><li><a href="#what-i-would-do-differently">What I would do differently</a></li></ul></nav><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button></div></aside><article class="min-w-0"><div class="mb-14" style="opacity: 1; transform: none;"><a class="font-mono text-xs uppercase tracking-widest text-slate hover:text-burnt transition-colors" href="/blog">← All posts</a></div><div style="opacity: 1; transform: none;"><div class="post-meta flex items-center gap-4 mb-6"><span class="label-mono text-burnt">September 2026</span><span class="label-mono text-slate/40">·</span><span class="label-mono text-slate">6 min read</span><span class="label-mono text-slate/40">·</span></div><h1 class="font-serif text-navy text-3xl md:text-4xl lg:text-[2.6em] font-medium leading-tight lg:leading-[1.12] mb-6 text-balance">My CI upgraded Xcode and iOS 27 stopped launching my app</h1><p class="font-serif italic text-slate text-[1.15em] leading-relaxed mb-8 max-w-[32em]">Apps built with the iOS 27 SDK crash at launch unless they adopt UIScene. The fix for React Native and Expo, and how the upgrade got past me.</p><div class="post-meta flex flex-wrap gap-3 mb-10"><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">iOS</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">React Native</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Expo</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Debugging</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">CI/CD</span></div><div class="rule-fade mb-12"></div></div><div class="prose-blog" style="opacity: 1;"><p>On September 29th someone opened <a href="https://github.com/siddarthkay/syncup/issues/80">an issue</a> on SyncUp titled "App won't start - iOS 27". The logo showed up, then the app crashed. The previous version had worked for them. A second person replied with "exact same issue".</p>
+<p>I had not touched the code that crashed since the first release. But I had changed the Xcode on my CI machine, and I did not notice.</p>
+<h2 id="how-to-fix-it" class="group"><a href="#how-to-fix-it" class="no-underline hover:no-underline">How to fix it<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>Your crash log probably says this:</p>
+<pre><code>Application failed to launch: UIScene life cycle is required
+for apps built with this SDK.
+</code></pre>
+<p>Or it stops in <code>_UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption</code> with an <code>EXC_BREAKPOINT</code>, before any JavaScript runs.</p>
+<p>The fix depends on what you use:</p>
+<ul>
+<li><strong>React Native:</strong> upgrade to 0.88 or newer. The maintainers <a href="https://github.com/react/react-native/issues/58545">said they can't backport it</a>, because the change also touches deep links and how <code>Dimensions</code> reports the window size.</li>
+<li><strong>Expo SDK 58 or newer:</strong> it's on by default.</li>
+<li><strong>Expo SDK 57:</strong> update to <code>expo</code> 57.0.23 and <code>expo-build-properties</code> 57.0.20 or later, then opt in and regenerate your iOS project:</li>
+</ul>
+<pre style="background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;JetBrains Mono&quot;, monospace; direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; line-height: 1.7; tab-size: 2; hyphens: none; padding: 1em; margin: 0px; overflow: auto; border-radius: 6px; font-size: 0.8125rem;"><code class="language-js" style="white-space: pre; background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;Fira Code&quot;, &quot;Fira Mono&quot;, Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace; direction: ltr; text-align: left; word-spacing: normal; word-break: normal; line-height: 1.5; tab-size: 2; hyphens: none;"><span><span class="token" style="color: rgb(171, 178, 191);">{</span><span>
+</span></span><span><span>  </span><span class="token string-property" style="color: rgb(224, 108, 117);">"expo"</span><span class="token" style="color: rgb(97, 175, 239);">:</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">{</span><span>
+</span></span><span><span>    </span><span class="token string-property" style="color: rgb(224, 108, 117);">"plugins"</span><span class="token" style="color: rgb(97, 175, 239);">:</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">[</span><span>
+</span></span><span><span>      </span><span class="token" style="color: rgb(171, 178, 191);">[</span><span class="token" style="color: rgb(152, 195, 121);">"expo-build-properties"</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">{</span><span> </span><span class="token string-property" style="color: rgb(224, 108, 117);">"ios"</span><span class="token" style="color: rgb(97, 175, 239);">:</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">{</span><span> </span><span class="token string-property" style="color: rgb(224, 108, 117);">"enableSceneSupport"</span><span class="token" style="color: rgb(97, 175, 239);">:</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">true</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">}</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">}</span><span class="token" style="color: rgb(171, 178, 191);">]</span><span>
+</span></span><span><span>    </span><span class="token" style="color: rgb(171, 178, 191);">]</span><span>
+</span></span><span><span>  </span><span class="token" style="color: rgb(171, 178, 191);">}</span><span>
+</span></span><span><span></span><span class="token" style="color: rgb(171, 178, 191);">}</span></span></code></pre>
+<p>If you can't upgrade right now, or you keep your own <code>ios/</code> folder, <a href="#the-manual-fix">the manual fix</a> is below.</p>
+<h2 id="why-the-old-version-still-worked" class="group"><a href="#why-the-old-version-still-worked" class="no-underline hover:no-underline">Why the old version still worked<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>For years an iOS app created its window in the <code>AppDelegate</code>. Apple wants that to happen in a scene delegate, and has been logging warnings about it since iOS 18.4. With iOS 27 the warning became a crash. <a href="https://developer.apple.com/documentation/uikit/transitioning-to-the-uikit-scene-based-life-cycle">Apple's wording</a>:</p>
+<blockquote>
+<p>Beginning in iOS 27 [...] apps built with the latest SDK must adopt the scene-based life cycle or they fail to launch.</p>
+</blockquote>
+<p>So it depends on the Xcode you build with. Build with Xcode 26 and the app opens on iOS 27. Build the same code with Xcode 27 and it crashes. You get no build error, and my app passed App Store review too.</p>
+<h2 id="how-i-upgraded-xcode-without-noticing" class="group"><a href="#how-i-upgraded-xcode-without-noticing" class="no-underline hover:no-underline">How I upgraded Xcode without noticing<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p><img src="/blog/ios-27-xcode-timeline.svg" alt="Timeline: Xcode 26.4.1 on September 24th, Xcode 27.0 on September 25th, SyncUp 1.1.16 built four hours later, crash reports on the 29th" class="wide"></p>
+<p>SyncUp builds on my own Mac runners. In late September I moved them to throwaway VMs, and the VM image came from a tag ending in <code>:latest</code>.</p>
+<p>I also run nightly benchmarks on those machines, and they save the Xcode version. I only looked at it much later:</p>
+<div class="my-6 overflow-x-auto"><table class="w-auto max-w-full border-collapse font-mono text-[0.82rem]"><thead><tr class="border-b border-navy/25"><th class="label-mono text-burnt font-semibold px-3 py-2 text-left">Nightly run</th><th class="label-mono text-burnt font-semibold px-3 py-2 text-right">Runner label</th><th class="label-mono text-burnt font-semibold px-3 py-2 text-right">Xcode</th></tr></thead><tbody><tr class="border-b border-navy/[0.06] bg-navy/[0.02]"><td class="px-3 py-2 text-navy text-left text-slate">September 24</td><td class="px-3 py-2 text-navy text-right">bladerunner-macos</td><td class="px-3 py-2 text-navy text-right">26.4.1</td></tr><tr class="border-b border-navy/[0.06] "><td class="px-3 py-2 text-navy text-left text-slate">September 25</td><td class="px-3 py-2 text-navy text-right">bladerunner-macos</td><td class="px-3 py-2 text-navy text-right">27.0</td></tr></tbody></table></div>
+<p>I released SyncUp 1.1.16 about four hours after that second run.</p>
+<p>The old release workflow used to print <code>xcodebuild -version</code>. I deleted that step in the same commit that moved SyncUp to the new VMs, half an hour before the release. Great timing.</p>
+<h2 id="the-manual-fix" class="group"><a href="#the-manual-fix" class="no-underline hover:no-underline">The manual fix<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>SyncUp has its own <code>ios/</code> folder in git, so I <a href="https://github.com/siddarthkay/syncup/pull/79">fixed it there</a>. There are three parts.</p>
+<p><strong>1. Declare a scene in <code>Info.plist</code></strong></p>
+<pre style="background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;JetBrains Mono&quot;, monospace; direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; line-height: 1.7; tab-size: 2; hyphens: none; padding: 1em; margin: 0px; overflow: auto; border-radius: 6px; font-size: 0.8125rem;"><code class="language-xml" style="white-space: pre; background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;Fira Code&quot;, &quot;Fira Mono&quot;, Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace; direction: ltr; text-align: left; word-spacing: normal; word-break: normal; line-height: 1.5; tab-size: 2; hyphens: none;"><span><span>&lt;key&gt;UIApplicationSceneManifest&lt;/key&gt;
+</span></span><span>&lt;dict&gt;
+</span><span>  &lt;key&gt;UIApplicationSupportsMultipleScenes&lt;/key&gt;
+</span><span>  &lt;false/&gt;
+</span><span>  &lt;key&gt;UISceneConfigurations&lt;/key&gt;
+</span><span>  &lt;dict&gt;
+</span><span>    &lt;key&gt;UIWindowSceneSessionRoleApplication&lt;/key&gt;
+</span><span>    &lt;array&gt;
+</span><span>      &lt;dict&gt;
+</span><span>        &lt;key&gt;UISceneConfigurationName&lt;/key&gt;
+</span><span>        &lt;string&gt;Default Configuration&lt;/string&gt;
+</span><span>        &lt;key&gt;UISceneDelegateClassName&lt;/key&gt;
+</span><span>        &lt;string&gt;$(PRODUCT_MODULE_NAME).SceneDelegate&lt;/string&gt;
+</span><span>      &lt;/dict&gt;
+</span><span>    &lt;/array&gt;
+</span><span>  &lt;/dict&gt;
+</span><span>&lt;/dict&gt;</span></code></pre>
+<p><strong>2. Stop creating the window in <code>AppDelegate</code></strong></p>
+<p>Keep building the React Native factory there, and save <code>launchOptions</code> for later. Delete the <code>UIWindow(frame:)</code> line and the <code>startReactNative</code> call.</p>
+<p><strong>3. Start React Native from a <code>SceneDelegate</code></strong></p>
+<pre style="background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;JetBrains Mono&quot;, monospace; direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; line-height: 1.7; tab-size: 2; hyphens: none; padding: 1em; margin: 0px; overflow: auto; border-radius: 6px; font-size: 0.8125rem;"><code class="language-swift" style="white-space: pre; background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;Fira Code&quot;, &quot;Fira Mono&quot;, Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace; direction: ltr; text-align: left; word-spacing: normal; word-break: normal; line-height: 1.5; tab-size: 2; hyphens: none;"><span><span class="token" style="color: rgb(198, 120, 221);">public</span><span> </span><span class="token" style="color: rgb(198, 120, 221);">class</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">SceneDelegate</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">UIResponder</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">UIWindowSceneDelegate</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">{</span><span>
+</span></span><span><span>  </span><span class="token" style="color: rgb(198, 120, 221);">public</span><span> </span><span class="token" style="color: rgb(198, 120, 221);">var</span><span> window</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">UIWindow</span><span class="token" style="color: rgb(97, 175, 239);">?</span><span>
+</span></span><span>
+</span><span><span>  </span><span class="token" style="color: rgb(198, 120, 221);">private</span><span> </span><span class="token" style="color: rgb(198, 120, 221);">var</span><span> appDelegate</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">AppDelegate</span><span class="token" style="color: rgb(97, 175, 239);">?</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">{</span><span>
+</span></span><span><span>    </span><span class="token" style="color: rgb(209, 154, 102);">UIApplication</span><span class="token" style="color: rgb(171, 178, 191);">.</span><span>shared</span><span class="token" style="color: rgb(171, 178, 191);">.</span><span>delegate </span><span class="token" style="color: rgb(198, 120, 221);">as</span><span class="token" style="color: rgb(97, 175, 239);">?</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">AppDelegate</span><span>
+</span></span><span><span>  </span><span class="token" style="color: rgb(171, 178, 191);">}</span><span>
+</span></span><span>
+</span><span><span>  </span><span class="token" style="color: rgb(198, 120, 221);">public</span><span> </span><span class="token" style="color: rgb(198, 120, 221);">func</span><span> </span><span class="token function-definition" style="color: rgb(97, 175, 239);">scene</span><span class="token" style="color: rgb(171, 178, 191);">(</span><span>
+</span></span><span><span>    </span><span class="token omit" style="color: rgb(198, 120, 221);">_</span><span> scene</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">UIScene</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span>
+</span></span><span><span>    willConnectTo session</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">UISceneSession</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span>
+</span></span><span><span>    options connectionOptions</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">UIScene</span><span class="token" style="color: rgb(171, 178, 191);">.</span><span class="token" style="color: rgb(209, 154, 102);">ConnectionOptions</span><span>
+</span></span><span><span>  </span><span class="token" style="color: rgb(171, 178, 191);">)</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">{</span><span>
+</span></span><span><span>    </span><span class="token" style="color: rgb(198, 120, 221);">guard</span><span> </span><span class="token" style="color: rgb(198, 120, 221);">let</span><span> windowScene </span><span class="token" style="color: rgb(97, 175, 239);">=</span><span> scene </span><span class="token" style="color: rgb(198, 120, 221);">as</span><span class="token" style="color: rgb(97, 175, 239);">?</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">UIWindowScene</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span>
+</span></span><span><span>          </span><span class="token" style="color: rgb(198, 120, 221);">let</span><span> appDelegate</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span>
+</span></span><span><span>          </span><span class="token" style="color: rgb(198, 120, 221);">let</span><span> factory </span><span class="token" style="color: rgb(97, 175, 239);">=</span><span> appDelegate</span><span class="token" style="color: rgb(171, 178, 191);">.</span><span>reactNativeFactory </span><span class="token" style="color: rgb(198, 120, 221);">else</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">{</span><span> </span><span class="token" style="color: rgb(198, 120, 221);">return</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">}</span><span>
+</span></span><span>
+</span><span><span>    </span><span class="token" style="color: rgb(198, 120, 221);">let</span><span> window </span><span class="token" style="color: rgb(97, 175, 239);">=</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">UIWindow</span><span class="token" style="color: rgb(171, 178, 191);">(</span><span>windowScene</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> windowScene</span><span class="token" style="color: rgb(171, 178, 191);">)</span><span>
+</span></span><span><span>    </span><span class="token" style="color: rgb(198, 120, 221);">self</span><span class="token" style="color: rgb(171, 178, 191);">.</span><span>window </span><span class="token" style="color: rgb(97, 175, 239);">=</span><span> window
+</span></span><span><span>    appDelegate</span><span class="token" style="color: rgb(171, 178, 191);">.</span><span>window </span><span class="token" style="color: rgb(97, 175, 239);">=</span><span> window
+</span></span><span>
+</span><span><span>    factory</span><span class="token" style="color: rgb(171, 178, 191);">.</span><span class="token" style="color: rgb(97, 175, 239);">startReactNative</span><span class="token" style="color: rgb(171, 178, 191);">(</span><span>
+</span></span><span><span>      withModuleName</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> </span><span class="token string-literal" style="color: rgb(152, 195, 121);">"main"</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span>
+</span></span><span><span>      </span><span class="token" style="color: rgb(198, 120, 221);">in</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> window</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span>
+</span></span><span><span>      launchOptions</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> appDelegate</span><span class="token" style="color: rgb(171, 178, 191);">.</span><span>launchOptions</span><span class="token" style="color: rgb(171, 178, 191);">)</span><span>
+</span></span><span><span>  </span><span class="token" style="color: rgb(171, 178, 191);">}</span><span>
+</span></span><span><span></span><span class="token" style="color: rgb(171, 178, 191);">}</span></span></code></pre>
+<p>Remember to add the new file to your Xcode target.</p>
+<h2 id="check-these-too" class="group"><a href="#check-these-too" class="no-underline hover:no-underline">Check these too<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>The app opens now, but a few other things stop working and you won't see an error.</p>
+<p><strong>Background and foreground callbacks.</strong> UIKit stops calling <code>applicationDidEnterBackground</code> and the others like it. SyncUp schedules its background sync there, so I call them myself:</p>
+<pre style="background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;JetBrains Mono&quot;, monospace; direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; line-height: 1.7; tab-size: 2; hyphens: none; padding: 1em; margin: 0px; overflow: auto; border-radius: 6px; font-size: 0.8125rem;"><code class="language-swift" style="white-space: pre; background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;Fira Code&quot;, &quot;Fira Mono&quot;, Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace; direction: ltr; text-align: left; word-spacing: normal; word-break: normal; line-height: 1.5; tab-size: 2; hyphens: none;"><span><span class="token" style="color: rgb(198, 120, 221);">public</span><span> </span><span class="token" style="color: rgb(198, 120, 221);">func</span><span> </span><span class="token function-definition" style="color: rgb(97, 175, 239);">sceneDidEnterBackground</span><span class="token" style="color: rgb(171, 178, 191);">(</span><span class="token omit" style="color: rgb(198, 120, 221);">_</span><span> scene</span><span class="token" style="color: rgb(171, 178, 191);">:</span><span> </span><span class="token" style="color: rgb(209, 154, 102);">UIScene</span><span class="token" style="color: rgb(171, 178, 191);">)</span><span> </span><span class="token" style="color: rgb(171, 178, 191);">{</span><span>
+</span></span><span><span>  appDelegate</span><span class="token" style="color: rgb(97, 175, 239);">?</span><span class="token" style="color: rgb(171, 178, 191);">.</span><span class="token" style="color: rgb(97, 175, 239);">applicationDidEnterBackground</span><span class="token" style="color: rgb(171, 178, 191);">(</span><span class="token" style="color: rgb(209, 154, 102);">UIApplication</span><span class="token" style="color: rgb(171, 178, 191);">.</span><span>shared</span><span class="token" style="color: rgb(171, 178, 191);">)</span><span>
+</span></span><span><span></span><span class="token" style="color: rgb(171, 178, 191);">}</span></span></code></pre>
+<p>Do the same for <code>sceneWillEnterForeground</code>, <code>sceneDidBecomeActive</code> and <code>sceneWillResignActive</code>.</p>
+<p><strong>Deep links.</strong> A link that starts the app now comes in through <code>connectionOptions.urlContexts</code>. If the app is already open, it comes in through <code>scene(_:openURLContexts:)</code>. Pass both to your app delegate, and user activities too.</p>
+<p><strong>Libraries that read <code>delegate.window</code>.</strong> This is why the code above sets the window in both places.</p>
+<h2 id="what-i-would-do-differently" class="group"><a href="#what-i-would-do-differently" class="no-underline hover:no-underline">What I would do differently<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>I merged the fix on September 28th, one day before the first report. 1.1.18 came out on October 3rd, and on October 6th someone confirmed that it works on iOS and iPadOS.</p>
+<p>So for about a week, the app did not open on iOS 27 if you had the latest update.</p>
+<p>If you build iOS apps on CI:</p>
+<ul>
+<li>Print the Xcode version in your build logs.</li>
+<li>Don't use <code>:latest</code> for your build image.</li>
+<li>Open the release build once on the newest iOS before you ship it.</li>
+</ul>
+<p>Any one of these would have saved me.</p></div><div class="rule-fade mt-16 mb-10"></div><div id="support" class="scroll-mt-24 "><p class="label-mono text-slate mb-4"><a href="#support" class="no-underline hover:no-underline hover:text-burnt transition-colors">Support</a> · Optional and appreciated</p><div class="flex flex-wrap gap-3"><a href="https://github.com/sponsors/siddarthkay" target="_blank" rel="noopener noreferrer" class="hidden group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-4 h-4 text-burnt transition-transform duration-200 group-hover:scale-110"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>Sponsor on GitHub</span></a><a href="https://buymeacoffee.com/siddarthkay" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-beer w-4 h-4 text-burnt transition-transform duration-200 group-hover:rotate-[-12deg]"><path d="M17 11h1a3 3 0 0 1 0 6h-1"></path><path d="M9 12v6"></path><path d="M13 12v6"></path><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"></path><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path></svg><span>Buy me a beer</span></a></div><p class="font-sans text-slate/70 text-sm leading-relaxed mt-3 max-w-[56ch]">If something I've built or written saved you time, you can keep the lights on.</p></div><div><div class="rule-fade mt-12 mb-10"></div><h2 class="label-mono text-slate mb-6">Comments</h2><div id="graphcomment"></div></div><div class="rule-fade mt-12 mb-12"></div><div class="flex flex-col sm:flex-row justify-between gap-6"><a class="group flex flex-col gap-1 max-w-xs" href="/blog/react-native-ios-on-linux"><span class="label-mono text-slate group-hover:text-burnt transition-colors">← Previous</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">Building a React Native iOS app on a Linux GitHub runner</span></a><a class="group flex flex-col gap-1 max-w-xs text-right sm:items-end" href="/blog/building-this-site-lean"><span class="label-mono text-slate group-hover:text-burnt transition-colors">Next →</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">Zero servers, zero dollars: How this site runs on GitHub Actions and static files</span></a></div></article></div></main><footer class="bg-midnight border-t border-parchment/[0.08] px-6 md:px-8"><div class="site-bar max-w-5xl mx-auto py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="relative flex h-2 w-2"><span class="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-burnt opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-burnt"></span></span><span class="font-mono text-[0.6875rem] text-parchment/40 uppercase tracking-widest">Busy · Requests considered</span></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5"><p class="font-sans text-parchment/40 text-sm">© 2026 Siddarth Kumar</p><span class="hidden sm:inline text-parchment/15 text-sm">·</span><p class="font-serif italic text-parchment/30 text-sm">Mindset is everything.</p></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"><span class="font-mono text-[0.6rem] text-parchment/30 tracking-wider">1 406 total views</span><a href="https://github.com/siddarthkay/siddarthkay.com/actions/runs/51938487176" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.6rem] text-parchment/30 hover:text-burnt transition-colors duration-200 tracking-wider">a7a2a63 · deployed just now</a></div></div></footer></div>
+    <noscript>
+      <h1>Siddarth Kumar - Infrastructure Engineer & DevOps</h1>
+      <p>I build and maintain the infrastructure behind decentralized software: CI/CD pipelines, multi-platform build systems, and Ethereum validator nodes. Currently at IFT.</p>
+      <nav>
+        <a href="/blog">Blog</a> |
+        <a href="/uses">Uses</a>
+      </nav>
+    </noscript>
+  
+
+
+  
+
+
+  </body>
+</html>

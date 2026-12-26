@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>Six months of broken iOS builds, fixed by one environment variable | Siddarth Kumar</title>
+    <meta name="description" content="Our app compiled in Xcode but failed via xcodebuild. For half a year nobody could figure out why. The fix was a single line in the Podfile." />
+    <meta name="author" content="Siddarth Kumar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d1426" />
+    <link rel="canonical" href="https://siddarthkay.com/blog/ios-build-fails-xcodebuild-not-xcode/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://siddarthkay.com/blog/ios-build-fails-xcodebuild-not-xcode/" />
+    <meta property="og:title" content="Six months of broken iOS builds, fixed by one environment variable | Siddarth Kumar" />
+    <meta property="og:description" content="Our app compiled in Xcode but failed via xcodebuild. For half a year nobody could figure out why. The fix was a single line in the Podfile." />
+    <meta property="og:image" content="https://siddarthkay.com/og/ios-build-fails-xcodebuild-not-xcode.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Six months of broken iOS builds, fixed by one environment variable | Siddarth Kumar" />
+    <meta name="twitter:description" content="Our app compiled in Xcode but failed via xcodebuild. For half a year nobody could figure out why. The fix was a single line in the Podfile." />
+    <meta name="twitter:image" content="https://siddarthkay.com/og/ios-build-fails-xcodebuild-not-xcode.png" />
+    <meta name="twitter:site" content="@siddarthkay" />
+
+    <!-- Analytics preconnect -->
+    <link rel="preconnect" href="https://siddarthkay.goatcounter.com" crossorigin />
+
+    <!-- Fonts: preload to avoid render blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" media="print" onload="this.media='all'" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Siddarth Kumar" href="https://siddarthkay.com/feed.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Six months of broken iOS builds, fixed by one environment variable",
+      "description": "Our app compiled in Xcode but failed via xcodebuild. For half a year nobody could figure out why. The fix was a single line in the Podfile.",
+      "datePublished": "2023-05-01",
+      "url": "https://siddarthkay.com/blog/ios-build-fails-xcodebuild-not-xcode/",
+      "author": {
+        "@type": "Person",
+        "name": "Siddarth Kumar",
+        "url": "https://siddarthkay.com"
+      }
+    }
+    </script>
+
+    <!-- Analytics -->
+    <script data-goatcounter="https://siddarthkay.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="/assets/index-CGHGJAw7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CYptQKlk.css">
+  </head>
+
+  <body>
+    
+    
+    <div id="root"><div class="paper-grain" aria-hidden="true"></div><div class="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-burnt"></div><header class="fixed top-[3px] left-0 right-0 z-50 border-b bg-midnight transition-colors duration-300 border-transparent"><div class="site-bar max-w-5xl mx-auto px-6 md:px-8 flex items-center justify-between h-12"><a class="font-serif text-parchment text-[0.9375rem] font-medium tracking-tight hover:text-burnt transition-colors duration-200" href="/">Siddarth Kumar</a><nav class="hidden md:flex items-center gap-8"><a href="#about" data-active="false" class="nav-link link-underline">About</a><a href="#experience" data-active="false" class="nav-link link-underline">Experience</a><a href="#projects" data-active="false" class="nav-link link-underline">Projects</a><a data-active="false" class="nav-link link-underline" href="/blog">Writing</a><a data-active="false" class="nav-link link-underline" href="/uses">Uses</a><a href="#contact" data-active="false" class="nav-link link-underline">Contact</a><button type="button" aria-label="Search posts" title="Search (⌘K)" class="flex items-center gap-2 font-mono text-[0.7rem] text-parchment/60 hover:text-parchment border border-parchment/15 hover:border-parchment/40 px-2 py-1 rounded-sm transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3 w-3"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><kbd class="text-[0.6rem] opacity-70">⌘K</kbd></button></nav><div class="md:hidden flex items-center gap-3"><button type="button" aria-label="Search posts" class="p-1.5 text-parchment/80 hover:text-burnt transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-4 w-4"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button><button aria-label="Toggle menu" class="flex flex-col gap-[5px] p-1"><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 "></span><span class="block w-5 h-[1.5px] bg-parchment transition-all duration-200 origin-center "></span></button></div></div></header><main class="min-h-screen pt-24 pb-32 px-6 md:px-8"><div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-parchment/95 backdrop-blur-sm border-t border-navy/[0.07] px-6 py-3"><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button><span class="font-mono text-slate/40 tracking-wider text-[0.7rem]">3</span></div></div><div class="post-shell"><aside class="post-rail"><nav aria-label="On this page" class="post-toc"><p class="label-mono text-slate">On this page</p><ul><li><a href="#the-symptoms">The symptoms</a></li><li><a href="#the-debugging-approach">The debugging approach</a></li><li><a href="#the-fix">The fix</a></li><li><a href="#it-came-back">It came back</a></li><li><a href="#the-pattern">The pattern</a></li></ul></nav><div class="flex items-center gap-3"><button class="group cursor-pointer disabled:cursor-default" aria-label="Like this post" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart transition-colors duration-200 text-slate/40 group-hover:text-burnt/60"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button><span class="font-mono text-slate/40 tracking-wider text-[0.7rem]">3</span></div></aside><article class="min-w-0"><div class="mb-14" style="opacity: 1; transform: none;"><a class="font-mono text-xs uppercase tracking-widest text-slate hover:text-burnt transition-colors" href="/blog">← All posts</a></div><div style="opacity: 1; transform: none;"><div class="post-meta flex items-center gap-4 mb-6"><span class="label-mono text-burnt">May 2023</span><span class="label-mono text-slate/40">·</span><span class="label-mono text-slate">7 min read</span><span class="label-mono text-slate/40">·</span><span class="font-mono text-[0.6rem] tracking-wider text-slate/30">5 views</span></div><h1 class="font-serif text-navy text-3xl md:text-4xl lg:text-[2.6em] font-medium leading-tight lg:leading-[1.12] mb-6 text-balance">Six months of broken iOS builds, fixed by one environment variable</h1><p class="font-serif italic text-slate text-[1.15em] leading-relaxed mb-8 max-w-[32em]">Our app compiled in Xcode but failed via xcodebuild. For half a year nobody could figure out why. The fix was a single line in the Podfile.</p><div class="post-meta flex flex-wrap gap-3 mb-10"><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">iOS</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">React Native</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Debugging</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">Xcode</span><span class="label-mono text-slate border border-navy/[0.12] px-2.5 py-1 rounded-sm">CI/CD</span></div><div class="rule-fade mb-12"></div></div><div class="prose-blog" style="opacity: 1;"><p>For six months, our iOS builds were haunted. The app compiled perfectly in Xcode. Open the project, hit build, everything green. But run <code>xcodebuild</code> from the command line, the same way CI does it, and the compiler would throw a wall of errors about missing protocol declarations, undeclared identifiers, and absent TurboModule types.</p>
+<p>We tried everything. Clean builds. Derived data wipes. Pod cache resets. Nix shell rebuilds. Different macOS versions. Nothing worked. The bug became background noise, something we worked around by building certain things through Xcode directly instead of the CLI. Nobody could figure out why the same project, the same source, the same machine, would compile one way and not the other.</p>
+<p>After six months of tolerating this, I opened <a href="https://github.com/status-im/status-legacy/issues/15911">issue #15911</a>, sat down, and decided to solve it properly. It took two days.</p>
+<h2 id="the-symptoms" class="group"><a href="#the-symptoms" class="no-underline hover:no-underline">The symptoms<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>After upgrading React Native from 0.67.5 to 0.69.10, <code>xcodebuild</code> would fail with errors in <code>RCTNativeAnimatedTurboModule.mm</code>:</p>
+<ul>
+<li><code>Cannot find protocol declaration for 'NativeAnimatedModuleSpec'</code></li>
+<li><code>Use of undeclared identifier 'JS::NativeAnimatedModule'</code></li>
+<li><code>No member named 'TurboModule' in namespace 'facebook::react'</code></li>
+</ul>
+<p>These are all types generated by React Native's codegen system. The files that should contain them existed on disk, but they were empty. Zero bytes. The codegen had created the files but never populated them.</p>
+<p>And yet, after building once in Xcode.app, the files were full and everything compiled. Something about Xcode's build process was triggering the codegen that <code>xcodebuild</code> was not.</p>
+<h2 id="the-debugging-approach" class="group"><a href="#the-debugging-approach" class="no-underline hover:no-underline">The debugging approach<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>I stopped guessing and started measuring.</p>
+<p><strong>Step 1: prove that Xcode changes something.</strong></p>
+<p>I computed MD5 checksums of every file in <code>node_modules/</code> before and after a successful Xcode.app build. The checksums changed. Xcode was mutating <code>node_modules</code> during the build. This confirmed the suspicion: Xcode was doing something that <code>xcodebuild</code> was not.</p>
+<p><strong>Step 2: find exactly what changed.</strong></p>
+<p>Per-file checksum diff of <code>node_modules/</code> showed only <code>react-native-config/ios/ReactNativeConfig/GeneratedDotEnv.m</code> changed. A red herring, that file is auto-generated on every build regardless.</p>
+<p><strong>Step 3: look outside <code>node_modules/</code>.</strong></p>
+<p>I expanded the checksum scan to <code>ios/build/</code>. Found two files that were empty before the Xcode build and populated after:</p>
+<pre><code>ios/build/generated/ios/FBReactNativeSpec/FBReactNativeSpec-generated.mm
+ios/build/generated/ios/FBReactNativeSpec/FBReactNativeSpec.h
+</code></pre>
+<p>The header contained exactly the protocol declarations the compiler was complaining about:</p>
+<pre style="background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;JetBrains Mono&quot;, monospace; direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; line-height: 1.7; tab-size: 2; hyphens: none; padding: 1em; margin: 0px; overflow: auto; border-radius: 6px; font-size: 0.8125rem;"><code class="language-objc" style="white-space: pre; background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;Fira Code&quot;, &quot;Fira Mono&quot;, Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace; direction: ltr; text-align: left; word-spacing: normal; word-break: normal; line-height: 1.5; tab-size: 2; hyphens: none;"><span><span class="token" style="color: rgb(198, 120, 221);">@protocol</span><span> NativeAnimatedModuleSpec </span><span class="token" style="color: rgb(97, 175, 239);">&lt;</span><span>RCTBridgeModule</span><span class="token" style="color: rgb(171, 178, 191);">,</span><span> RCTTurboModule</span><span class="token" style="color: rgb(97, 175, 239);">&gt;</span></span></code></pre>
+<p>Now I knew what was missing. The question was why.</p>
+<p><strong>Step 4: trace the codegen pipeline.</strong></p>
+<p>I followed the chain: <code>Podfile</code> calls <code>use_react_native!</code> in <code>react_native_pods.rb</code>, which calls <code>generate-artifacts.js</code>, which calls <code>generate-specs-cli.js</code>. The code to generate and copy artifacts to the output directory existed and looked correct. But it wasn't running during <code>pod install</code>.</p>
+<p><strong>Step 5: find the gate.</strong></p>
+<p>Deep in <code>generate-artifacts.js</code>, there was a check for an environment variable: <code>USE_CODEGEN_DISCOVERY</code>. If it wasn't set to <code>"1"</code>, the codegen step was skipped entirely. Xcode.app set this variable through its own build environment. <code>xcodebuild</code> and <code>pod install</code> from the CLI did not.</p>
+<h2 id="the-fix" class="group"><a href="#the-fix" class="no-underline hover:no-underline">The fix<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p><img src="/blog/xcode-vs-xcodebuild-codegen.svg" alt="Xcode.app vs xcodebuild CLI: the same Podfile, the same source, but USE_CODEGEN_DISCOVERY is unset on the CLI, codegen is skipped, FBReactNativeSpec headers stay empty, and the build fails"></p>
+<p>One line in the Podfile:</p>
+<pre style="background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;JetBrains Mono&quot;, monospace; direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; line-height: 1.7; tab-size: 2; hyphens: none; padding: 1em; margin: 0px; overflow: auto; border-radius: 6px; font-size: 0.8125rem;"><code class="language-ruby" style="white-space: pre; background: rgb(40, 44, 52); color: rgb(171, 178, 191); text-shadow: rgba(0, 0, 0, 0.3) 0px 1px; font-family: &quot;Fira Code&quot;, &quot;Fira Mono&quot;, Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace; direction: ltr; text-align: left; word-spacing: normal; word-break: normal; line-height: 1.5; tab-size: 2; hyphens: none;"><span><span class="token" style="color: rgb(209, 154, 102);">ENV</span><span class="token" style="color: rgb(171, 178, 191);">[</span><span class="token string-literal" style="color: rgb(152, 195, 121);">'USE_CODEGEN_DISCOVERY'</span><span class="token" style="color: rgb(171, 178, 191);">]</span><span> </span><span class="token" style="color: rgb(97, 175, 239);">=</span><span> </span><span class="token string-literal" style="color: rgb(152, 195, 121);">"1"</span></span></code></pre>
+<p>Six months of broken CI builds. One environment variable.</p>
+<h2 id="it-came-back" class="group"><a href="#it-came-back" class="no-underline hover:no-underline">It came back<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>The same class of bug resurfaced when we upgraded to React Native 0.73 (<a href="https://github.com/status-im/status-legacy/issues/18548">issue #18548</a>). Same symptoms: <code>make run-ios</code> failed, Xcode.app worked, again in the <code>FBReactNativeSpec</code> generation phase.</p>
+<p>This time the cause was different. React Native 0.73 changed how codegen was triggered, moving from environment variables to script phases. The failing script referenced a path (<code>/../../scripts/xcode/with-environment.sh</code>) that didn't exist in our Nix-based build environment. And buried in <code>script_phases.sh</code>, a <code>cp -R -X</code> command used the <code>-X</code> flag (exclude extended attributes) which behaved differently under Nix.</p>
+<p>The fix was patching out the <code>-X</code> flag. An external developer from <a href="https://github.com/GaloyMoney/galoy-mobile/pull/3181">Galoy</a> later used the same fix for their project after finding our issue.</p>
+<h2 id="the-pattern" class="group"><a href="#the-pattern" class="no-underline hover:no-underline">The pattern<span class="ml-2 opacity-0 group-hover:opacity-40 transition-opacity text-slate select-none">#</span></a></h2>
+<p>React Native's iOS codegen is fragile. It depends on environment variables, script phases, and path conventions that differ between Xcode.app's build environment and the CLI. Every major React Native version has changed how codegen is triggered, and every change has broken the CLI path in a different way.</p>
+<p>The lesson from six months of ignoring this: when a bug only reproduces in one environment but not another, the fix is almost always an environment difference, not a code difference. Checksumming everything before and after the working build was the technique that cracked it. Instead of asking "what's wrong with our code," I asked "what is Xcode doing that we're not." Two days.</p>
+<p>The other lesson: open the issue. Write down what you know, what you've tried, and what you haven't. The act of documenting the problem systematically is often what leads to solving it. For six months this bug lived in Discord threads and verbal complaints. The moment I put it in an issue with a clear reproduction path, I found the answer.</p></div><div class="rule-fade mt-16 mb-10"></div><div id="support" class="scroll-mt-24 "><p class="label-mono text-slate mb-4"><a href="#support" class="no-underline hover:no-underline hover:text-burnt transition-colors">Support</a> · Optional and appreciated</p><div class="flex flex-wrap gap-3"><a href="https://github.com/sponsors/siddarthkay" target="_blank" rel="noopener noreferrer" class="hidden group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-4 h-4 text-burnt transition-transform duration-200 group-hover:scale-110"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>Sponsor on GitHub</span></a><a href="https://buymeacoffee.com/siddarthkay" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-sm uppercase tracking-widest px-6 py-3 bg-transparent border text-navy/70 border-navy/15 hover:text-navy hover:border-burnt hover:bg-burnt/5 transition-all duration-200 rounded-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-beer w-4 h-4 text-burnt transition-transform duration-200 group-hover:rotate-[-12deg]"><path d="M17 11h1a3 3 0 0 1 0 6h-1"></path><path d="M9 12v6"></path><path d="M13 12v6"></path><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"></path><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path></svg><span>Buy me a beer</span></a></div><p class="font-sans text-slate/70 text-sm leading-relaxed mt-3 max-w-[56ch]">If something I've built or written saved you time, you can keep the lights on.</p></div><div><div class="rule-fade mt-12 mb-10"></div><h2 class="label-mono text-slate mb-6">Comments</h2><div id="graphcomment"></div></div><div class="rule-fade mt-12 mb-12"></div><div class="flex flex-col sm:flex-row justify-between gap-6"><a class="group flex flex-col gap-1 max-w-xs" href="/blog/android-seccomp-epoll-crash"><span class="label-mono text-slate group-hover:text-burnt transition-colors">← Previous</span><span class="font-serif text-navy text-base leading-snug group-hover:text-burnt transition-colors">A kernel syscall was killing our Android app on x86_64</span></a></div></article></div></main><footer class="bg-midnight border-t border-parchment/[0.08] px-6 md:px-8"><div class="site-bar max-w-5xl mx-auto py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="relative flex h-2 w-2"><span class="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-burnt opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-burnt"></span></span><span class="font-mono text-[0.6875rem] text-parchment/40 uppercase tracking-widest">Busy · Requests considered</span></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5"><p class="font-sans text-parchment/40 text-sm">© 2026 Siddarth Kumar</p><span class="hidden sm:inline text-parchment/15 text-sm">·</span><p class="font-serif italic text-parchment/30 text-sm">Mindset is everything.</p></div><div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"><span class="font-mono text-[0.6rem] text-parchment/30 tracking-wider">1 406 total views</span><a href="https://github.com/siddarthkay/siddarthkay.com/actions/runs/51938487176" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.6rem] text-parchment/30 hover:text-burnt transition-colors duration-200 tracking-wider">a7a2a63 · deployed just now</a></div></div></footer></div>
+    <noscript>
+      <h1>Siddarth Kumar - Infrastructure Engineer & DevOps</h1>
+      <p>I build and maintain the infrastructure behind decentralized software: CI/CD pipelines, multi-platform build systems, and Ethereum validator nodes. Currently at IFT.</p>
+      <nav>
+        <a href="/blog">Blog</a> |
+        <a href="/uses">Uses</a>
+      </nav>
+    </noscript>
+  
+
+
+  
+
+
+  </body>
+</html>
