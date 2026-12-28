@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-28T02:07:44.088Z",
+  "updated_at": "2026-12-28T03:07:07.750Z",
   "latest": {
-    "recovery_score": 42,
-    "hrv_rmssd_milli": 35.648903,
-    "resting_heart_rate": 67,
-    "spo2_percentage": 96.666664,
-    "skin_temp_celsius": 34.916832,
-    "sleep_performance_percentage": 77,
-    "sleep_efficiency_percentage": 89.7875,
-    "total_sleep_hours": 5.7,
+    "recovery_score": 77,
+    "hrv_rmssd_milli": 44.1095,
+    "resting_heart_rate": 63,
+    "spo2_percentage": 97.958336,
+    "skin_temp_celsius": 33.779335,
+    "sleep_performance_percentage": 72,
+    "sleep_efficiency_percentage": 85.01774,
+    "total_sleep_hours": 6.5,
     "respiratory_rate": 15.3,
-    "day_strain": 4.3,
-    "day_avg_hr": 72,
-    "day_max_hr": 134,
-    "day_kilojoules": 8471
+    "day_strain": 2.9,
+    "day_avg_hr": 63,
+    "day_max_hr": 113,
+    "day_kilojoules": 2750
   },
   "trends": {
     "recovery": [
@@ -58,6 +58,12 @@
         "score": 42,
         "hrv": 35.6,
         "rhr": 67
+      },
+      {
+        "date": "2026-12-28",
+        "score": 77,
+        "hrv": 44.1,
+        "rhr": 63
       }
     ],
     "strain": [
@@ -88,6 +94,10 @@
       {
         "date": "2026-12-26",
         "strain": 4.3
+      },
+      {
+        "date": "2026-12-27",
+        "strain": 2.9
       }
     ],
     "sleep": [
@@ -125,6 +135,11 @@
         "date": "2026-12-26",
         "performance": 77,
         "hours": 5.7
+      },
+      {
+        "date": "2026-12-27",
+        "performance": 72,
+        "hours": 6.5
       }
     ]
   },
