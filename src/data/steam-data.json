@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T17:04:24.413Z",
+  "updated_at": "2026-12-30T18:05:43.083Z",
   "games": [
     {
       "appid": 5283790,
@@ -10,8 +10,8 @@
     {
       "appid": 2322010,
       "name": "God of War Ragnarök",
-      "hours": "527h total",
-      "playtime_2weeks_hours": 0
+      "hours": "528h total",
+      "playtime_2weeks_hours": 1
     }
   ]
 }
