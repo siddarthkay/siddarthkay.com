@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-30T16:05:27.965Z",
+  "updated_at": "2026-12-30T17:04:24.413Z",
   "games": [
     {
       "appid": 5283790,
       "name": "007 First Light Free Starter Pack",
-      "hours": "1h total",
-      "playtime_2weeks_hours": 1
+      "hours": "2h total",
+      "playtime_2weeks_hours": 2
     },
     {
       "appid": 2322010,
