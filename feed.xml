@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Siddarth Kumar</title>
+  <link>https://siddarthkay.com</link>
+  <description>Notes on CI/CD pipelines, infrastructure engineering, Ethereum nodes, and DevOps.</description>
+  <language>en</language>
+  <atom:link href="https://siddarthkay.com/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>null-pointer: a mobile app for a social network that looks like a git log</title>
+    <link>https://siddarthkay.com/blog/null-pointer/</link>
+    <guid>https://siddarthkay.com/blog/null-pointer/</guid>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    <description>devnull launched as a website, so I built an iOS and Android app for it. It has a widget, works offline and has no passwords.</description>
+  </item>
+  <item>
+    <title>SlopCop: a pull request check for code nobody read</title>
+    <link>https://siddarthkay.com/blog/slopcop/</link>
+    <guid>https://siddarthkay.com/blog/slopcop/</guid>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A small Go CLI and GitHub Action that fails when a change ships placeholders, empty catches and comments that repeat the code. 96 rules, no model calls.</description>
+  </item>
+  <item>
+    <title>Building a React Native iOS app on a Linux GitHub runner</title>
+    <link>https://siddarthkay.com/blog/react-native-ios-on-linux/</link>
+    <guid>https://siddarthkay.com/blog/react-native-ios-on-linux/</guid>
+    <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
+    <description>A signed IPA from ubuntu-24.04, with no macOS runner, no xcodebuild and no CocoaPods. It runs on my iPhone.</description>
+  </item>
+  <item>
+    <title>My CI upgraded Xcode and iOS 27 stopped launching my app</title>
+    <link>https://siddarthkay.com/blog/ios-27-uiscene-launch-crash/</link>
+    <guid>https://siddarthkay.com/blog/ios-27-uiscene-launch-crash/</guid>
+    <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+    <description>Apps built with the iOS 27 SDK crash at launch unless they adopt UIScene. The fix for React Native and Expo, and how the upgrade got past me.</description>
+  </item>
+  <item>
+    <title>Zero servers, zero dollars: How this site runs on GitHub Actions and static files</title>
+    <link>https://siddarthkay.com/blog/building-this-site-lean/</link>
+    <guid>https://siddarthkay.com/blog/building-this-site-lean/</guid>
+    <pubDate>Sun, 01 Mar 2026 00:00:00 GMT</pubDate>
+    <description>Conventional wisdom dictates that you need a backend if you want API integration without revealing your API keys client side, If you think outside the box there are many ways to skin a cat!</description>
+  </item>
+  <item>
+    <title>Bridging Nim and React Native via JSI</title>
+    <link>https://siddarthkay.com/blog/react-native-nim/</link>
+    <guid>https://siddarthkay.com/blog/react-native-nim/</guid>
+    <pubDate>Sun, 01 Mar 2026 00:00:00 GMT</pubDate>
+    <description>Nim is a systems language that compiles to C. React Native runs JavaScript on mobile. There's no official way to connect them. So I built one.</description>
+  </item>
+  <item>
+    <title>Building mobile CI/CD for a crypto app from scratch</title>
+    <link>https://siddarthkay.com/blog/building-mobile-cicd-status-app/</link>
+    <guid>https://siddarthkay.com/blog/building-mobile-cicd-status-app/</guid>
+    <pubDate>Sun, 01 Mar 2026 00:00:00 GMT</pubDate>
+    <description>85 PRs, 7 months, and a pipeline that ships to Google Play, TestFlight, and F-Droid. With a Qt/QML app compiled through Nim, Go, and C.</description>
+  </item>
+  <item>
+    <title>A single config line was leaking 1.8GB in our Next.js app</title>
+    <link>https://siddarthkay.com/blog/og-image-memory-leak-nextjs/</link>
+    <guid>https://siddarthkay.com/blog/og-image-memory-leak-nextjs/</guid>
+    <pubDate>Sun, 01 Mar 2026 00:00:00 GMT</pubDate>
+    <description>How a copy-pasted Edge runtime directive caused OG image generation to eat 4.4GB of memory in three minutes.</description>
+  </item>
+  <item>
+    <title>Migrating Android CI to Qt 6.9 with self-controlled Docker images</title>
+    <link>https://siddarthkay.com/blog/migrating-android-ci-qt-69/</link>
+    <guid>https://siddarthkay.com/blog/migrating-android-ci-qt-69/</guid>
+    <pubDate>Sun, 01 Mar 2026 00:00:00 GMT</pubDate>
+    <description>Why we stopped trusting upstream images and what it took to own the build environment entirely.</description>
+  </item>
+  <item>
+    <title>Running Ethereum validators: A year in review</title>
+    <link>https://siddarthkay.com/blog/ethereum-validators-year-in-review/</link>
+    <guid>https://siddarthkay.com/blog/ethereum-validators-year-in-review/</guid>
+    <pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>
+    <description>Uptime, incidents, governance participation, and what I'd do differently with Nimbus and Nethermind.</description>
+  </item>
+  <item>
+    <title>Why I left third-party Docker images behind</title>
+    <link>https://siddarthkay.com/blog/left-third-party-docker-behind/</link>
+    <guid>https://siddarthkay.com/blog/left-third-party-docker-behind/</guid>
+    <pubDate>Sat, 01 Nov 2025 00:00:00 GMT</pubDate>
+    <description>The hidden cost of convenience: build drift, supply chain risk, and the case for self-built base images.</description>
+  </item>
+  <item>
+    <title>&quot;missing symbol called&quot; and nothing else</title>
+    <link>https://siddarthkay.com/blog/missing-symbol-called-macos-go/</link>
+    <guid>https://siddarthkay.com/blog/missing-symbol-called-macos-go/</guid>
+    <pubDate>Wed, 01 May 2024 00:00:00 GMT</pubDate>
+    <description>Five words, no stack trace. A Go 1.20 regression left DNS symbols unresolved in our C-archive on macOS. Finding the symbol meant diffing the binaries.</description>
+  </item>
+  <item>
+    <title>Upgrading React Native from 0.63 to 0.73 in a production app</title>
+    <link>https://siddarthkay.com/blog/react-native-upgrade-status-mobile/</link>
+    <guid>https://siddarthkay.com/blog/react-native-upgrade-status-mobile/</guid>
+    <pubDate>Fri, 01 Mar 2024 00:00:00 GMT</pubDate>
+    <description>A year-long incremental upgrade across five major versions in Status, a ClojureScript app with Go bridges, nix builds, and a full Java-to-Kotlin migration along the way.</description>
+  </item>
+  <item>
+    <title>A kernel syscall was killing our Android app on x86_64</title>
+    <link>https://siddarthkay.com/blog/android-seccomp-epoll-crash/</link>
+    <guid>https://siddarthkay.com/blog/android-seccomp-epoll-crash/</guid>
+    <pubDate>Fri, 01 Dec 2023 00:00:00 GMT</pubDate>
+    <description>The app worked on ARM, worked on x86, and crashed instantly on x86_64 emulators. Three months to find two Go libraries making raw epoll_wait calls that Android's seccomp filter blocked.</description>
+  </item>
+  <item>
+    <title>Six months of broken iOS builds, fixed by one environment variable</title>
+    <link>https://siddarthkay.com/blog/ios-build-fails-xcodebuild-not-xcode/</link>
+    <guid>https://siddarthkay.com/blog/ios-build-fails-xcodebuild-not-xcode/</guid>
+    <pubDate>Mon, 01 May 2023 00:00:00 GMT</pubDate>
+    <description>Our app compiled in Xcode but failed via xcodebuild. For half a year nobody could figure out why. The fix was a single line in the Podfile.</description>
+  </item>
+</channel>
+</rss>
