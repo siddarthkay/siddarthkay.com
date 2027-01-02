@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T18:05:29.520Z",
+  "updated_at": "2027-01-02T19:03:43.043Z",
   "latest": {
     "recovery_score": 61,
     "hrv_rmssd_milli": 42.480885,
@@ -10,10 +10,10 @@
     "sleep_efficiency_percentage": 90.57933,
     "total_sleep_hours": 8.3,
     "respiratory_rate": 14.5,
-    "day_strain": 4.3,
-    "day_avg_hr": 73,
-    "day_max_hr": 120,
-    "day_kilojoules": 6784
+    "day_strain": 8.4,
+    "day_avg_hr": 76,
+    "day_max_hr": 171,
+    "day_kilojoules": 8312
   },
   "trends": {
     "recovery": [
@@ -91,7 +91,7 @@
       },
       {
         "date": "2027-01-01",
-        "strain": 4.3
+        "strain": 8.4
       }
     ],
     "sleep": [
@@ -134,6 +134,15 @@
   },
   "recent_workouts": [
     {
+      "date": "2027-01-02",
+      "sport": "squash",
+      "strain": 8,
+      "calories_kcal": 233,
+      "avg_hr": 124,
+      "max_hr": 171,
+      "duration_min": 34
+    },
+    {
       "date": "2027-01-01",
       "sport": "weightlifting",
       "strain": 12.5,
@@ -168,15 +177,6 @@
       "avg_hr": 139,
       "max_hr": 168,
       "duration_min": 46
-    },
-    {
-      "date": "2026-12-29",
-      "sport": "weightlifting",
-      "strain": 12.4,
-      "calories_kcal": 262,
-      "avg_hr": 113,
-      "max_hr": 159,
-      "duration_min": 59
     }
   ]
 }
